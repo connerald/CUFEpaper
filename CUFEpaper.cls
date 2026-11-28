@@ -72,6 +72,7 @@
 
 % 超链接设置
 \hypersetup{
+    plainpages=true,
     colorlinks=true,
     linkcolor=black,
     citecolor=black,
@@ -179,8 +180,15 @@
   \par{\centering #1\CUFEfixedleading #2\par}%
   \addvspace{\CUFE@line}}
 
-\newcommand*\makepapertitle{%
+% 只重置印刷页码。保留 page 计数器，既有 PDF 页面和章节链接仍指向原页。
+\newcount\CUFE@pageoffset
+\newcommand*\CUFE@restartpages{%
   \clearpage
+  \CUFE@pageoffset=\numexpr\c@page-1\relax
+  \renewcommand*\thepage{\number\numexpr\c@page-\CUFE@pageoffset\relax}}
+
+\newcommand*\makepapertitle{%
+  \CUFE@restartpages
   \CUFE@centeredheading{\zihao{-3}\bfseries}{\@papertitle}}
 
 \renewenvironment{abstract}{%
@@ -207,7 +215,7 @@
   contentsname = {\zihao{3}\bfseries\CUFEfixedleading 目\qquad 录},
   tocdepth = {2}, % 目录深度 显示到二级标题
 }
-\AddToHook{cmd/tableofcontents/before}{\clearpage}
+\AddToHook{cmd/tableofcontents/before}{\CUFE@restartpages}
 
 % titletoc 分组排标题文字，整条目录与四号标题都要指定行距。
 % 一级标题目录样式

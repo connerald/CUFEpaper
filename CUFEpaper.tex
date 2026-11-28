@@ -21,97 +21,124 @@
 
 \documentclass[UTF-8]{CUFEpaper}
 
+% 写作入口：先填封面和题名，再换摘要、关键词及正文。参考文献放在 bib/references.bib。
+% 在本目录依次运行 xelatex CUFEpaper.tex、biber CUFEpaper、两次 xelatex CUFEpaper.tex。
 \term{2024-2025学年第二学期}
-\course{投资学}
-\code{ALPHA191}
-\teacher{科比·布莱恩特}
-\name{牢大}
-\stuid{20250509}
-\class{雷军班}
+\course{财政学}
+\code{CZXXXX} % 按选课系统填写课程代码
+\teacher{某老师}
+\name{某同学}
+\stuid{20XXXXXX}
+\class{财政学2024级1班}
 \score{}
 \grader{}
-\papertitle{浅析完善国有企业内部控制制度}
+% 摘要页和正文共用这个题名；用 \\ 可在主标题与副标题之间换行。
+\papertitle{住房租金专项附加扣除的减税效应\\——以初入职场的租房者为例}
 
 \begin{document}
-
-\makecover % 制作封面
+\makecover
 
 \begin{abstract}
-第三方物流是指供方与需方以外的物流企业提供物流服务的业务模式,在我国入世之后，这个新兴领域将面临国际竞争者的严峻挑战。为了促进我国工商企业运营效率的整体提高，我国的第三方物流企业应迅速改善自身技术水平和服务条件以加强竞争力。
+本文以2024年在北京租房的两位职场新人为例，比较相同的住房租金扣除额如何影响全年个人所得税。两人都符合全年扣除18,000元的条件。扣除前的应纳税所得额为24,000元时，全年少缴540元。应纳税所得额为48,000元时，全年少缴1,380元。减税额取决于可供扣除的所得，以及这部分所得原来适用的税率。
 
-本文首先对我国第三方物流的现状进行了分析，认为提供优质服务的第三方物流发展潜力巨大。此外，在国际环境中，第三方物流需求量会随着我国加入WTO大幅增加，但前提必须是我们的第三方物流企业有能力满足跨国公司的需求。
-
-本文针对以上问题提出了解决方案，认为应该完善基础设施，加强信息化建设，并要建立物流联盟，提高企业的规格和信用度，同时注重培养物流人才，并适时发展第四方物流与绿色物流。
-
-\textbf{关键词：} 第三方物流\quad 中国物流业现状\quad 存在问题\quad 解决方法
+\textbf{关键词：} 个人所得税\quad 住房租金\quad 专项附加扣除\quad 边际税率
 \end{abstract}
 
-% 英文摘要
+% 课程只要求中文摘要时，可删除整个 \makeenabstract 命令及其两个参数。
 \makeenabstract{%
-Third-party logistics refers to a business model in which logistics services are provided by enterprises other than the supplier and the demander. After China's accession to the WTO, this emerging field will face severe challenges from international competitors. In order to improve the overall operational efficiency of Chinese industrial and commercial enterprises, domestic third-party logistics companies should quickly improve their technical level and service conditions to enhance competitiveness.
-This paper first analyzes the current situation of third-party logistics in China and believes that there is great potential for the development of high-quality third-party logistics services. In addition, in the international environment, the demand for third-party logistics will increase significantly as China joins the WTO, but the premise is that our third-party logistics companies must be able to meet the needs of multinational companies.
-In response to the above problems, this paper proposes solutions such as improving infrastructure, strengthening informatization, establishing logistics alliances, improving enterprise standards and credibility, focusing on cultivating logistics talents, and developing fourth-party logistics and green logistics in due course.
-}{third-party logistics\quad China logistics industry\quad existing problems solutions}
+Two early-career renters in Beijing can each claim a housing rent deduction of 18,000 yuan for 2024 yet save different amounts of income tax. Holding the rental period and other deductions constant, we compare annual tax liabilities across levels of taxable income. A renter with taxable income of 24,000 yuan before the rent deduction saves 540 yuan. A renter with 48,000 yuan saves 1,380 yuan. The difference depends on how much taxable income the deduction can offset and which marginal rates would have applied to it.
+}{individual income tax\quad housing rent\quad tax deductions\quad marginal tax rates}
 
 \tableofcontents
 \makepapertitle
 
-德国经济学家曾提出，未来只有三种人：生产者，消费者和流通者，可见物流业已经成为影响一切工商业发展的重要领域。而第三方物流正是物流业发展到高级阶段的产物，它有利于企业集中主业，减少库存和节省费用。但由于我国的第三方物流只处于成长阶段，在观念、经营规模、成本控制、服务质量、从业人员素质等方面与国际同业还有着较大的差距，因此，如何根据中国的国情迅速健全我们的第三方物流业就成为了入世后急需解决的问题。本文以广义的第三方物流为阐述对象，希望通过对其现状及问题的分析找到突破口，增强TPL的竞争能力，进而提升工商企业整体的经济效益。
+% 题名后直接写引言。用 \section、\subsection、\subsubsection 分级，编号由模板生成。
+两位刚参加工作的毕业生在北京各租了一间房。两人的合同都覆盖2024年全年，在个人所得税申报表上填报的住房租金扣除额也一样。比较工资和到手收入时，他们关心的是另一个数：这项扣除究竟让自己少缴了多少税？
 
-\section{我国第三方物流的概况}
-我国《物流术语》定义的第三方物流（Third-Party Logistics,简称3PL或TPL）是指供方与需方以外的物流企业提供物流服务的业务模式。指在物流渠道中由中间商以合同形式在一定期限内向供需企业提供所需要的全部或部分物流服务。第三方物流企业在货物的实际供应链中并不是一个独立的参与者，而是代表发货人或收货人，通过提供一整套物流活动来服务于供应链 。而我国目前的物流公司大多只提供分割的、部分环节上的流通运输服务，远没有发挥真正的TPL的功效和优势。
+% 引用前在 bib/references.bib 添加条目。\textcite 把作者写进句子，\parencite 用于句末。
+\textcite{zhao2024}利用中国家庭追踪调查数据，研究专项附加扣除怎样改变不同家庭的税负。本文从一对租房者入手，固定工作城市、租期和其他扣除条件，只改变扣除前的应纳税所得额，比较同一笔扣除在不同税率档次中能节省多少税款。
 
-\subsection{市场需求远期潜力很大，但近期容量很小}
-\subsubsection{第三方物流的有效需求不足}
+\section{住房租金扣除如何影响应纳税额}
 
-自营物流的比例很大，有待我们的物流企业去主动开发和挖掘潜在的客户需求。2003年中国仓储协会主持进行了第四次中国物流市场调研活动，从中可以看出，在工商企业物流执行的主体方面：
+\subsection{从租赁月份确定扣除额}
+假设两人均为居民个人，未婚，以北京为主要工作城市，在京无自有住房，分别以本人名义签订租约，全年均未享受住房贷款利息扣除。按直辖市每月1,500元的定额，租满12个月可扣除18,000元\parencite{rent2018}。两人的实际月租即使不同，只要上述条件相同，计算时就使用同一扣除额。
+% 需要补充说明时，在相应句子后用 \footnote{...}，让脚注随正文自动编号和分页。
+\footnote{租期按合同约定的起止月份计算，提前终止时按实际租期计算。若7月开始承租且至年底均符合条件，当年的扣除额为9,000元\parencite{months2022}。}
 
-（1）生产企业原材料物流执行主题主要是供货方，占53\%；第三方仅占22\%。①第三方所占比例呈上升趋势。②成品销售物流中，39\%的执行主体是公司，仅有17\%全部是第三方，44\%的公司同时采用两种形式。
+\subsection{从应纳税所得额计算税额}
+计税的起点是全年综合所得。居民个人先减除每年60,000元的基本费用，以及符合条件的社会保险费、住房公积金等扣除\parencite{law2018}。记已经处理其他扣除、尚未扣除住房租金时的全年应纳税所得额为 \(x\)，其取值以零为下限。记 \(T(x)\) 为对应的全年应纳税额。下文假设各情景均无其他税额减免。
 
-（2）商业企业物流执行主体的47\%有第三方参与，11\%的企业只由供货方提供服务，19\%的企业由公司自理，与上次调查相比，第三方物流的比例有较大上升。
+% 行内符号用 \( ... \)。需在下文回引的独立公式放入 equation，给 \label 起一个唯一的名字。
+\begin{equation}
+  \Delta T(x) = T(x) - T\bigl(\max\{0, x-D\}\bigr), \qquad D = 18{,}000.
+  \label{eq:rent-saving}
+\end{equation}
+式~\eqref{eq:rent-saving} 两项均以元计。若 \(x\) 小于扣除额 \(D\)，租金扣除可将全年应纳税额降至零。年度汇算再将全年税额与平时已预缴的税额比较，以确定应补或应退多少\parencite{settlement2025}。据此，即使两人汇算时收到的退税款相同，也要分别比较各自扣除前后的全年税额，才能衡量租金扣除的作用。
 
-\subsubsection{第三方物流的要求越来越高}
-随着全球市场一体化进程的加快，企业对物流服务的需求已从基础运输服务，发展到一体化供应链管理。客户不仅重视物流的时效性、可靠性，还要求实现信息可视化、服务定制化与成本最优化。多样化、高频率、个性化的物流需求对我国TPL企业提出了更高的服务标准和技术门槛，而当前多数本土企业在服务灵活性、响应速度及信息化水平方面尚难满足客户全面需求，制约了其市场拓展能力。
+\section{不同收入情景下的测算结果}
 
-\subsection{物流企业数量很多，但规模较小}
-我国现有物流企业数量众多，然而企业普遍规模偏小，资本薄弱，缺乏系统化运作能力与品牌效应。大多数企业仍停留在低水平的重复建设阶段，竞争方式以价格为主，导致服务质量和行业整体利润率下降。同时，企业间资源整合不足，信息平台建设滞后，难以实现服务的协同化与高效化。相比之下，国外大型TPL企业已具备全球网络布局和高水平管理能力，因此我国在整体产业集中度和服务能力方面仍有待突破。
+\subsection{情景设定与计算}
+在本文考察的0至72,000元范围内，全年应纳税所得额的前36,000元适用3\%税率，超过36,000元的部分适用10\%税率\parencite{rates2024}。表~\ref{tab:rent-scenarios} 将不同的应纳税所得额代入同一公式，逐行比较扣除前后的全年税额。
 
-\subsection{中国加入WTO后第三方物流业受到严峻挑战}
-中国加入WTO后，国际大型物流企业迅速进入国内市场，凭借其强大的资金、先进的技术与成熟的运营体系，对我国物流市场产生了强大冲击。这些企业与跨国公司具有长期合作关系，并能提供高标准、一体化的供应链解决方案，迅速抢占我国高端物流市场份额。面对这样的竞争格局，国内TPL企业在成本控制、服务能力、品牌建设和规范化运作等方面面临严峻挑战，但同时也倒逼其改革创新，加速向现代化、智能化物流体系转型。
+以年工资108,000元为例。假设除每年60,000元基本费用外，个人缴纳的社会保险费和住房公积金共计24,000元，全年只有工资收入且无其他扣除。用工资减去这两笔金额，得到的24,000元就是第一位租房者的计算起点。沿用同一组扣除条件，把年工资改为132,000元，就得到第二位租房者的计算起点48,000元。
 
-\section{我国第三方物流业遇到的问题及原因分析}
-\subsection{第三方物流成本急需降低，技术水平有待提高}
-当前多数TPL企业在运输、仓储、配送等环节仍采用传统管理模式，导致运营成本居高不下。信息系统建设滞后、自动化程度不高、设备利用率低等问题普遍存在，严重制约了资源整合与效率提升。此外，技术研发投入不足，使得企业在面对客户个性化需求时缺乏响应能力，难以形成差异化竞争优势。
+% 一行数据用 & 分列、\\ 结束。增删行时同步更新表注和正文。
+% 表题置于表格上方，\label 紧跟 \caption。正文用表~\ref{...} 自动引用表号。
+\begin{table}[htbp]
+  \centering
+  \caption{不同应纳税所得额下的全年减税额（单位：元）}
+  \label{tab:rent-scenarios}
+  \begin{minipage}{0.94\linewidth}
+    \centering\zihao{5}
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
+      \hline
+      扣除前应纳税所得额 & 扣除前税额 & 扣除后税额 & 减税额 \\
+      \hline
+           0 &     0 &     0 &     0 \\
+      12,000 &   360 &     0 &   360 \\
+      24,000 &   720 &   180 &   540 \\
+      36,000 & 1,080 &   540 &   540 \\
+      48,000 & 2,280 &   900 & 1,380 \\
+      54,000 & 2,880 & 1,080 & 1,800 \\
+      72,000 & 4,680 & 2,880 & 1,800 \\
+      \hline
+    \end{tabular*}
+    \par\raggedright 注：各行均为教学设定，金额按式~\eqref{eq:rent-saving} 测算。第一列表示扣除住房租金前的应纳税所得额，并非毕业生薪资统计。
+  \end{minipage}
+\end{table}
 
-\subsection{服务水平参差不齐，客户满意度低}
-我国TPL行业服务规范尚未统一，企业间管理水平与员工素质差距明显，部分企业存在服务态度差、响应慢、配送不及时等现象，客户满意度普遍不高。缺乏系统培训机制和服务标准，也使得行业整体形象受损，阻碍了市场信任和长期合作关系的建立。
+\subsection{两位租房者的税额比较}
+\subsubsection{扣除前后均在第一档}
+假设第一位租房者的 \(x\) 为24,000元。扣除前全年应纳税额为720元，扣除后余下6,000元应税，全年缴税180元。两次都适用3\%税率，18,000元扣除恰好节省540元。若 \(x\) 只有12,000元，原本的税额只有360元，这也是当年最多可以少缴的金额。
 
-\subsection{物流外包行为趋于保守，物流市场需求的结构性不足}
-许多企业出于信息安全、成本控制和服务信任等方面的考量，仍倾向于自营物流，尤其是在核心环节。市场上虽然存在较多物流服务供给者，但需求方对外包服务的认可度不高，加剧了供需之间的结构性矛盾。同时，TPL企业在主动服务与市场开拓方面也存在不足，导致有效对接的能力较弱。
+\subsubsection{扣除后由第二档回到第一档}
+第二位租房者的 \(x\) 为48,000元。扣除前，前36,000元应纳税1,080元，余下12,000元应纳税1,200元，合计2,280元。扣除后只剩30,000元应税，全年应纳税额为900元。两次相减得到1,380元，比第一位多节省840元。
 
-\subsection{我国物流设施重复建设，资源闲置，物流基础环境有待提高}
-各地区在物流园区建设中存在盲目投资、重复建设等问题，导致资源利用效率低、设施闲置率高。公路、铁路、航空等多式联运体系尚未完全打通，导致运输效率不高。同时，缺乏统一的信息平台和公共服务体系，制约了物流资源的高效配置与区域协同发展。
+\section{相同扣除额为何产生不同结果}
 
-\section{我国第三方物流的当务之急和发展方向}
-\subsection{完善基础设施，加强信息化建设}
-加快推动公路、铁路、港口、仓储等基础设施互联互通，建立全国统一的物流信息平台，提升物流系统的透明化与自动化水平。发展智慧物流、无人配送、云计算与大数据在物流中的应用，全面提高运营效率与客户体验。
+\subsection{税率分界处的变化}
+按式~\eqref{eq:rent-saving} 将 \(x\) 从0增加至72,000元，得到图~\ref{fig:rent-saving} 的折线，图中两点对应前文的两位租房者。在18,000至36,000元之间，扣除的每一元原本都按3\%计税，减税额保持在540元。超过36,000元后，被扣除的所得中适用10\%税率的部分逐渐增多，折线开始上升。
 
-\subsection{建立物流联盟，提高企业的规格和信用度}
-鼓励物流企业通过联合、兼并、重组等方式实现规模化发展，推动形成一批具有国际竞争力的物流龙头企业。建立行业信用评价体系与服务标准体系，提升TPL行业的整体信誉和专业水准。
+% 把自己的 PNG 图片放入 figures/，替换下方的文件名。width 控制图片在正文中的宽度。
+% 图题放在图片下方，\label 放在图题之后。正文用图~\ref{...} 自动引用图号。
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.88\linewidth]{figures/rent-tax-saving.png}
+  \caption{住房租金扣除前的应纳税所得额与全年减税额}
+  \label{fig:rent-saving}
+\end{figure}
 
-\subsection{培养物流人才}
-加强高等院校、职业院校与企业之间的合作，推动产教融合，建立科学的人才培养体系。提升从业人员的管理能力、技术水平与服务意识，为行业提供持续发展的智力支撑。
+在48,000元这一点，扣除额中有12,000元原本按10\%计税，另有6,000元按3\%计税。两部分分别节税1,200元和180元。与第一位租房者相比，多出的840元正好等于这12,000元按两档税率计算的差额。当 \(x\) 达到54,000元时，18,000元扣除全部落在10\%的档次，减税额达到1,800元，并在图示的剩余区间内保持不变。
 
-\subsection{切实转变政府职能，彻底打破行政性垄断}
-政府应从具体事务中抽身，转向制定战略规划、完善制度体系与监管机制。打破行业壁垒，放宽市场准入，激发市场主体活力，引导物流行业健康有序发展。
+\subsection{从个人减税额到群体平均数}
+假设两组租房者的平均应纳税所得额均为36,000元。第一组两人的所得恰好等于均值，第二组两人的所得分别为24,000元和48,000元。按表~\ref{tab:rent-scenarios} 逐人计算，第一组人均减税540元，第二组人均减税960元。相同的均值掩盖了收入在税率分界线两侧的分布差异。
 
-\subsection{健全法律法规，加快发展行业协会组织，创造良好的外部环境}
-完善与物流相关的法律法规体系，强化对合同履行、服务责任、信息安全等方面的规范约束。同时，支持行业协会在标准制定、信息共享、行业协调中的作用，营造公平、透明、规范的营商环境。
+要估计一届毕业生的人均减税额，还需掌握每个人的应纳税所得额、工作城市及符合租金扣除条件的月份数。
 
-\subsection{发展第四方物流与绿色物流}
-鼓励探索4PL服务模式，即通过整合多家3PL资源，为客户提供一体化、战略性供应链管理服务。推动绿色物流发展，加强包装减量、节能运输与碳排放控制，提升物流行业的可持续发展能力。\par
-近年来，绿色物流已成为全球物流行业的重要发展方向\parencite{wang2021}。有研究指出，信息化水平的提升显著促进了物流企业的服务能力\parencite{li2020}。此外，行业联盟的建立有助于提升整体竞争力\parencite{zhang2019}。
+% 结语接正文另起一段。换题时，在此回应引言提出的问题。
+回到开头，两人同在北京租满一年，可扣除的金额相同。第一位租房者的扣除全部落在3\%档，第二位的扣除横跨两个税率档次。同一笔18,000元扣除，由此分别节省了540元和1,380元。
 
+% 文末自动列出正文引用过的条目，并在目录中生成“参考文献”。
 \printbibliography[heading=bibintoc]
-
 \end{document}

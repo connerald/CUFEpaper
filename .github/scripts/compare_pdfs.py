@@ -9,10 +9,21 @@ from PIL import Image, ImageChops
 from pypdf import PdfReader
 
 
-def page_sizes(pdf):
-    """Physical paper and visible page sizes in points, including rotation."""
+def inspect_pdf(pdf):
+    """Check footnote link targets and return paper and visible page sizes in points."""
+    reader = PdfReader(pdf)
+    destinations = reader.named_destinations
     sizes = []
-    for page in PdfReader(pdf).pages:
+    for number, page in enumerate(reader.pages, start=1):
+        for ref in page.get("/Annots", []):
+            annotation = ref.get_object()
+            if "/A" not in annotation:
+                continue
+            action = annotation["/A"]
+            target = action.get("/D")
+            if (action.get("/S") == "/GoTo" and isinstance(target, str)
+                    and target.startswith("Hfootnote.") and target not in destinations):
+                raise ValueError(f"{pdf}: page {number} links to missing footnote {target}")
         dimensions = []
         for box in (page.mediabox, page.cropbox):
             width, height = box.width * page.user_unit, box.height * page.user_unit
@@ -41,7 +52,7 @@ def compare(artifacts, differences):
         name: artifacts / f"paper-{name}" / "CUFEpaper.pdf"
         for name in ("macOS", *platforms)
     }
-    sizes = {name: page_sizes(pdf) for name, pdf in pdfs.items()}
+    sizes = {name: inspect_pdf(pdf) for name, pdf in pdfs.items()}
     reference = sizes["macOS"]
     passed = True
     for name in platforms:

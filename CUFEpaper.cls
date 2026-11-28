@@ -32,8 +32,8 @@
 \RequirePackage{amsmath} % 数学公式支持
 \RequirePackage{amsfonts} % 数学字体支持
 \RequirePackage{amssymb} % 数学符号支持
-\RequirePackage{hyperref} % 超链接支持
 \RequirePackage{setspace} % 行距设置
+\RequirePackage{hyperref} % 在 setspace 之后加载，以保留脚注的链接目标
 \RequirePackage{float} % 浮动体支持
 \RequirePackage{tabularx} % 表格支持
 \RequirePackage{makecell} % 表格单元格支持

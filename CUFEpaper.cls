@@ -44,7 +44,7 @@
 \RequirePackage[
   backend=biber,
   style=gb7714-2015ay,
-  gbalign=right,
+  gbalign=left,
   gbcitelabel=parensqj
 ]{biblatex} % 作者-年份制引文，编号制参考文献
 \addbibresource{bib/references.bib} % 指定参考文献数据库文件
@@ -128,6 +128,7 @@
     BoldItalicFont=timesbi.ttf
 ]{times.ttf}
 \newfontfamily\CUFEcoverlatin[Path=fonts/]{simkai.ttf}
+\newfontfamily\CUFE@songlatin[Path=fonts/, FontIndex=0, AutoFakeBold=3, AutoFakeSlant]{simsun.ttc}
 % ① 至 ⑩ 由当前中文字体排印。
 \xeCJKDeclareCharClass{CJK}{"2460 -> "2469}
 
@@ -139,9 +140,8 @@
   \else
     \Uchar\numexpr"245F+\value{footnote}\relax
   \fi}
-\newfontfamily\CUFE@footnotelatin[Path=fonts/, FontIndex=0, AutoFakeBold=3, AutoFakeSlant]{simsun.ttc}
 \renewcommand\@makefntext[1]{%
-  \normalfont\songti\CUFE@footnotelatin\linespread{1}\zihao{5}%
+  \normalfont\songti\CUFE@songlatin\linespread{1}\zihao{5}%
   \parindent=0pt\interfootnotelinepenalty=\@M
   \noindent\@thefnmark\enspace#1}
 % minipage 的局部注文沿用按栏宽计算的分隔线。
@@ -198,6 +198,7 @@
   \linespread{1}\fontsize{\f@size}{\CUFE@line}\selectfont}
 
 % 编号的独立公式用于后文引用，公式与正文之间各空一行。
+\renewcommand*\tagform@[1]{\maketag@@@{（\ignorespaces#1\unskip\@@italiccorr）}}
 \newcommand*\CUFE@equationspacing{%
   \abovedisplayskip=\CUFE@line
   \belowdisplayskip=\CUFE@line
@@ -301,7 +302,7 @@
 \newcommand{\makeenabstract}[2]{%
   \par\addvspace{\CUFE@line}%
   {\rmfamily\zihao{-4}\CUFEfixedleading
-    \CUFE@centeredheading{\zihao{3}\bfseries}{ABSTRACT}%
+    \CUFE@centeredheading{\bfseries}{ABSTRACT}%
     #1\par
     \textbf{KEY WORDS:} #2\par
   }
@@ -314,24 +315,47 @@
 }
 \AddToHook{cmd/tableofcontents/before}{\CUFE@restartpages}
 
-% titletoc 分组排标题文字，整条目录与四号标题都要指定行距。
-% 一级标题目录样式
-\titlecontents{section}[0pt]{\addvspace{0pt}\filright\CUFEfixedleading}%
-  {\zihao{4}\bfseries\CUFEfixedleading\contentspush{\thecontentslabel\ }}%
-  {\zihao{4}\bfseries\CUFEfixedleading}{\titlerule*[6pt]{·}\contentspage}
+% 整条目录（包括点线和页码）使用宋体四号，一级加粗。
+\titlecontents{section}[0pt]{\addvspace{0pt}\filright\songti\CUFE@songlatin\zihao{4}\bfseries\CUFEfixedleading}%
+  {\contentspush{\thecontentslabel\ }}{}{\titlerule*[6pt]{·}\contentspage}
 
 % 二级标题目录样式
-\titlecontents{subsection}[2em]{\addvspace{0pt}\filright\CUFEfixedleading}%
-  {\zihao{4}\CUFEfixedleading\contentspush{\thecontentslabel\ }}%
-  {}{\titlerule*[6pt]{·}\contentspage}
+\titlecontents{subsection}[2em]{\addvspace{0pt}\filright\songti\CUFE@songlatin\zihao{4}\CUFEfixedleading}%
+  {\contentspush{\thecontentslabel\ }}{}{\titlerule*[6pt]{·}\contentspage}
 
-% 条目内固定 22 磅，条目之间沿用参考文献样式的段距。
+% 条目内和相邻条目之间的行距均为 22 磅。
 \renewcommand*\bibfont{\normalfont\normalsize\CUFEfixedleading}
+\setlength{\bibitemsep}{0pt}
 
 % 参考文献页设置
 \ctexset{bibname = 参考文献}
 
-\renewcommand{\mkgbnumlabel}[1]{[{#1}].} % 设置用[]包裹序号并加. 例如[1].
+% 只在文末调整期刊、电子文献的日期位置，沿用原样式的作者、载体和卷期页码。
+\newcommand*\CUFE@ifjournal{\ifboolexpr{test {\ifentrytype{article}} and
+                                         not test {\iffieldequalstr{entrysubtype}{news}}}}
+\newcommand*\CUFE@onlinebibmacro[2]{%
+  \letbibmacro{CUFE:original:#1}{#1}%
+  \renewbibmacro*{#1}{\ifentrytype{online}{#2}{\usebibmacro{CUFE:original:#1}}}}
+\AtBeginBibliography{%
+  \renewcommand*\finentrypunct{．}%
+  \letbibmacro{CUFE:author-year}{date+extradate}%
+  \renewbibmacro*{date+extradate}{%
+    \CUFE@ifjournal{}{\ifentrytype{online}{}{\usebibmacro{CUFE:author-year}}}}%
+  \letbibmacro{CUFE:issue-date}{issue+date}%
+  \renewbibmacro*{issue+date}{%
+    \CUFE@ifjournal
+      {\setunit*{\addcomma\space}%
+       \iftoggle{bbx:gbstrict}{}{\printfield{issue}\setunit*{\addspace}}%
+       \usebibmacro{CUFE:author-year}}
+      {\usebibmacro{CUFE:issue-date}}}%
+  \CUFE@onlinebibmacro{date}{}%
+  \CUFE@onlinebibmacro{modifydate}{}%
+  \CUFE@onlinebibmacro{url+urldate}{%
+    \usebibmacro{CUFE:original:url+urldate}%
+    \setunit*{\addcomma\space}\mkdaterangeiso{}%
+    \setunit*{\addcomma\space}\mkdaterangeiso{event}%
+    % 完整日期保持可读，同作者同年时另列与正文相同的年份标识。
+    \iffieldundef{extradate}{}{\setunit{\addspace}\printtext[parens]{\printlabeldateextra}}}}
 
 \newcommand*\CUFE@bibheading[1]{%
   \par\addvspace{2\CUFE@line}%

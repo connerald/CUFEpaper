@@ -41,7 +41,7 @@
 \begin{abstract}
 本文以2024年在北京租房的两位职场新人为例，比较相同的住房租金扣除额如何影响全年个人所得税。两人都符合全年扣除18,000元的条件。扣除前的应纳税所得额为24,000元时，全年少缴540元。应纳税所得额为48,000元时，全年少缴1,380元。减税额取决于可供扣除的所得，以及这部分所得原来适用的税率。
 
-\textbf{关键词：} 个人所得税\quad 住房租金\quad 专项附加扣除\quad 边际税率
+\textbf{关键词：} 个人所得税\qquad 住房租金\qquad 专项附加扣除\qquad 边际税率
 \end{abstract}
 
 % 课程只要求中文摘要时，可删除整个 \makeenabstract 命令及其两个参数。
@@ -69,8 +69,7 @@ Two early-career renters in Beijing can each claim a housing rent deduction of 1
 
 \subsection{从应纳税所得额计算税额}
 计税的起点是全年综合所得。居民个人先减除每年60,000元的基本费用，以及符合条件的社会保险费、住房公积金等扣除\parencite{law2018}。记已经处理其他扣除、尚未扣除住房租金时的全年应纳税所得额为 \(x\)，其取值以零为下限。记 \(T(x)\) 为对应的全年应纳税额。下文假设各情景均无其他税额减免。
-
-% 行内符号用 \( ... \)。需在下文回引的独立公式放入 equation，给 \label 起一个唯一的名字。
+% 行内符号用 \( ... \)。需回引的独立公式紧接上文写入 equation，不另留空段，用 \label 命名。
 \begin{equation}
   \Delta T(x) = T(x) - T\bigl(\max\{0, x-D\}\bigr), \qquad D = 18{,}000.
   \label{eq:rent-saving}

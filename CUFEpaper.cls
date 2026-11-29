@@ -33,6 +33,7 @@
 \RequirePackage{amsfonts} % 数学字体支持
 \RequirePackage{amssymb} % 数学符号支持
 \RequirePackage{setspace} % 行距设置
+\RequirePackage{perpage} % 脚注按实际分页重新编号
 \RequirePackage{hyperref} % 在 setspace 之后加载，以保留脚注的链接目标
 \RequirePackage{float} % 浮动体支持
 \RequirePackage{tabularx} % 表格支持
@@ -67,6 +68,40 @@
 \newfontfamily\CUFEcoverlatin[Path=fonts/]{simkai.ttf}
 % ① 至 ⑩ 由当前中文字体排印。
 \xeCJKDeclareCharClass{CJK}{"2460 -> "2469}
+
+% 正文沿用上标链接，页底注文以同一注号顶格起排。
+\MakePerPage{footnote}
+\renewcommand*\thefootnote{%
+  \ifnum\value{footnote}>10
+    \protect\textcircled{\protect\resizebox{.65em}{!}{\arabic{footnote}}}%
+  \else
+    \Uchar\numexpr"245F+\value{footnote}\relax
+  \fi}
+\newfontfamily\CUFE@footnotelatin[Path=fonts/, FontIndex=0, AutoFakeBold=3, AutoFakeSlant]{simsun.ttc}
+\renewcommand\@makefntext[1]{%
+  \normalfont\songti\CUFE@footnotelatin\linespread{1}\zihao{5}%
+  \parindent=0pt\interfootnotelinepenalty=\@M
+  \noindent\@thefnmark\enspace#1}
+% minipage 的局部注文沿用按栏宽计算的分隔线。
+\let\CUFE@minipagerule\footnoterule
+\AddToHook{env/minipage/begin}{\let\footnoterule\CUFE@minipagerule}
+\renewcommand*\footnoterule{%
+  \kern-3pt\hrule width .25\paperwidth height .4pt\kern2.6pt}
+
+% 带出处的图表就地排版。将整块内容与页脚插入项放在同一行，避免页末分离。
+\newsavebox\CUFE@sourcemark
+\newbox\CUFE@sourceinsert
+\newenvironment{sourcedisplay}[2]{%
+  \par\addvspace{\intextsep}\noindent
+  % 同时生成注号、链接和注文，以免图表内部的脚注改写链接目标。
+  \sbox\CUFE@sourcemark{\footnotemark}%
+  \setbox\CUFE@sourceinsert=\vbox{\footnotetext{#2}}%
+  \begin{minipage}{\linewidth}%
+  \def\@captype{#1}%
+}{%
+  \end{minipage}\vadjust{\unvbox\CUFE@sourceinsert}\par\addvspace{\intextsep}}
+% 标题可能先测宽再排版；重复使用同一上标，目录只收录题名。
+\newcommand*\sourcecaption[1]{\caption[#1]{#1\usebox\CUFE@sourcemark}}
 
 \pagestyle{plain} % 只显示页码，不显示页眉
 

@@ -83,10 +83,10 @@ Two early-career renters in Beijing can each claim a housing rent deduction of 1
 以年工资108,000元为例。假设除每年60,000元基本费用外，个人缴纳的社会保险费和住房公积金共计24,000元，全年只有工资收入且无其他扣除。用工资减去这两笔金额，得到的24,000元就是第一位租房者的计算起点。沿用同一组扣除条件，把年工资改为132,000元，就得到第二位租房者的计算起点48,000元。
 
 % 一行数据用 & 分列、\\ 结束。增删行时同步更新表注和正文。
-% 表题置于表格上方，\label 紧跟 \caption。正文用表~\ref{...} 自动引用表号。
-\begin{table}[htbp]
+% 表题置于表格上方，\label 紧跟 \sourcecaption。正文用表~\ref{...} 自动引用表号。
+\begin{sourcedisplay}{table}{资料来源：作者按\textcite{rent2018}规定的住房租金扣除额和\textcite{rates2024}公布的综合所得税率表测算。}
   \centering
-  \caption{不同应纳税所得额下的全年减税额（单位：元）}
+  \sourcecaption{不同应纳税所得额下的全年减税额（单位：元）}
   \label{tab:rent-scenarios}
   \begin{minipage}{0.94\linewidth}
     \centering\zihao{5}
@@ -106,7 +106,7 @@ Two early-career renters in Beijing can each claim a housing rent deduction of 1
     \end{tabular*}
     \par\raggedright 注：各行均为教学设定，金额按式~\eqref{eq:rent-saving} 测算。第一列表示扣除住房租金前的应纳税所得额，并非毕业生薪资统计。
   \end{minipage}
-\end{table}
+\end{sourcedisplay}
 
 \subsection{两位租房者的税额比较}
 \subsubsection{扣除前后均在第一档}
@@ -122,12 +122,12 @@ Two early-career renters in Beijing can each claim a housing rent deduction of 1
 
 % 把自己的 PNG 图片放入 figures/，替换下方的文件名。width 控制图片在正文中的宽度。
 % 图题放在图片下方，\label 放在图题之后。正文用图~\ref{...} 自动引用图号。
-\begin{figure}[htbp]
+\begin{sourcedisplay}{figure}{资料来源：据\textcite{rent2018}和\textcite{rates2024}，按式（\ref{eq:rent-saving}）测算绘制。}
   \centering
   \includegraphics[width=0.88\linewidth]{figures/rent-tax-saving.png}
-  \caption{住房租金扣除前的应纳税所得额与全年减税额}
+  \sourcecaption{住房租金扣除前的应纳税所得额与全年减税额}
   \label{fig:rent-saving}
-\end{figure}
+\end{sourcedisplay}
 
 在48,000元这一点，扣除额中有12,000元原本按10\%计税，另有6,000元按3\%计税。两部分分别节税1,200元和180元。与第一位租房者相比，多出的840元正好等于这12,000元按两档税率计算的差额。当 \(x\) 达到54,000元时，18,000元扣除全部落在10\%的档次，减税额达到1,800元，并在图示的剩余区间内保持不变。
 

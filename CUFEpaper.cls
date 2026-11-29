@@ -49,6 +49,68 @@
 ]{biblatex} % 作者-年份制引文，编号制参考文献
 \addbibresource{bib/references.bib} % 指定参考文献数据库文件
 
+% 毕业论文规范第 7 页：两人并列，三人及以上只列首位，同作者同年的 a、b 由 Biber 生成。
+\let\CUFE@originalmaxcitenames\blx@maxcitenames
+\ExecuteBibliographyOptions{maxcitenames=2,mincitenames=1,uniquelist=false}
+% 国标样式的 languageid 保存文献语种（中文条目的 langid 也可能是 english）。
+\newcommand*\CUFE@ifchinesecite{\iffieldequalstr{languageid}{chinese}}
+\newcommand*\CUFE@citecomma{\CUFE@ifchinesecite{，}{\addcomma\space}}
+% 中文文献可同时有汉字姓名和拉丁字母姓名，按当前作者书写其全名。
+\ExplSyntaxOn
+\cs_new_protected:Npn \CUFE@ifhanfamily
+  { \exp_args:NnV \regex_match:nnTF { [\x{3400}-\x{9FFF}\x{F900}-\x{FAFF}\x{20000}-\x{323AF}] } \namepartfamily }
+\ExplSyntaxOff
+\DeclareNameFormat{CUFElabelname}{%
+  \ifboolexpr{test {\CUFE@ifchinesecite} and not test {\CUFE@ifhanfamily}}
+    {\usebibmacro{name:given-family}
+       {\namepartfamily}{\namepartgiven}{\namepartprefix}{\namepartsuffix}}
+    {\usebibmacro{name:family}{\namepartfamily\CUFE@ifchinesecite{\namepartgiven}{}}
+       {\namepartgiven}{\namepartprefix}{\namepartsuffix}}%
+  \usebibmacro{name:andothers}}
+\DeclareDelimFormat[cite,parencite]{finalnamedelim}{\CUFE@ifchinesecite{、}{\addspace and\space}}
+\DeclareDelimFormat[cite,parencite]{andothersdelim}{\CUFE@ifchinesecite{}{\addspace}}
+\DeclareDelimFormat[cite,parencite]{strandothersdelim}{\CUFE@ifchinesecite{等}{\bibstring{andothers}}}
+\DeclareDelimFormat[cite,parencite]{nameyeardelim}{\CUFE@citecomma}
+\DeclareDelimFormat[textcite]{finalnamedelim}{和}
+\DeclareDelimFormat[textcite]{andothersdelim}{}
+\DeclareDelimFormat[textcite]{strandothersdelim}{等}
+\DeclareDelimFormat[textcite]{nameyeardelim}{}
+\DeclareDelimFormat[cite,parencite,textcite]{postnotedelim}{\CUFE@citecomma}
+\DeclareFieldFormat{CUFEpages}{\mknormrange{#1}}
+% 只在正文作者—年份命令中切换姓名、引文页码与分隔符。
+\AtEveryCite{%
+  \ifnum\blx@maxcitenames=2\relax
+    \let\blx@maxcitenames\CUFE@originalmaxcitenames
+    \defcounter{maxnames}{\blx@maxcitenames}%
+  \fi}
+\AtEveryCitekey{%
+  \ifboolexpr{test {\ifdefstring{\blx@delimcontext}{cite}} or
+              test {\ifdefstring{\blx@delimcontext}{parencite}} or
+              test {\ifdefstring{\blx@delimcontext}{textcite}}}
+    {\defcounter{maxnames}{2}%
+     \DeclareNameAlias{labelname}{CUFElabelname}%
+     \iftoggle{blx@volcite}{}{\DeclareFieldAlias{postnote}{CUFEpages}}%
+     \def\multicitedelim{；}%
+     \def\textcitedelim{\iffinalcitedelim{和}{、}}%
+     \def\compcitedelim{；}\let\compextradelim\compcitedelim
+     \letbibmacro{cite:extradate}{cite:labeldate+extradate}}
+    {}}
+
+% 每篇并引的文献保留完整的作者和年份（包括 2010a、2010b），共用一对括号。
+\newcommand*\CUFE@declareparencommand[1]{%
+  \DeclareCiteCommand{#1}[\mkbiboutparens]
+    {\usebibmacro{cite:init}\usebibmacro{prenote}}
+    {\usebibmacro{citeindex}\usebibmacro{cite:reinit}\usebibmacro{cite}}
+    {}{\usebibmacro{postnote}}}
+\CUFE@declareparencommand{\cite}
+\CUFE@declareparencommand{\parencite}
+\DeclareMultiCiteCommand{\CUFE@parencites}[\mkbiboutparens]{\parencite}{；}
+% 原有带星命令只列年份，沿用 biblatex 自己的分隔符和括号。
+\let\CUFE@originalcites\cites
+\let\CUFE@originalparencites\parencites
+\renewrobustcmd*{\cites}{\@ifstar{\CUFE@originalcites*}{\CUFE@parencites}}
+\renewrobustcmd*{\parencites}{\@ifstar{\CUFE@originalparencites*}{\CUFE@parencites}}
+
 % 正文与中文字体切换命令共用同一组项目字体。
 \renewcommand{\CJKrmdefault}{zhsong}
 \renewcommand{\CJKsfdefault}{zhhei}

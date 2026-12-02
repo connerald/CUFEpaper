@@ -1,0 +1,157 @@
+%% CUFEthesis.tex
+%% Copyright 2025 Connerald
+%
+% This work may be distributed and/or modified under the
+% conditions of the LaTeX Project Public License, either version 1.3
+% of this license or (at your option) any later version.
+% The latest version of this license is in
+%   https://www.latex-project.org/lppl.txt
+% and version 1.3c or later is part of all distributions of LaTeX
+% version 2008 or later.
+%
+% This work has the LPPL maintenance status `maintained'.
+%
+% The Current Maintainer of this work is Connerald.
+%
+% This work consists of the files CUFEthesis.tex and CUFEthesis.cls
+% and the derived file CUFEthesis.pdf.
+
+% 本模板遵循 LaTeX Project Public License (LPPL)，允许自由使用、分发和修改，但请保留本版权声明。
+% 本模板按“原样”提供，不附带任何明示或暗示的担保，包括但不限于适销性或特定用途适用性的担保。使用本模板所产生的任何后果，作者不承担任何责任。
+
+\documentclass[UTF-8]{CUFEthesis}
+
+% 写作入口：先填封面和题名，再换摘要、关键词及正文。参考文献放在 bib/thesis-references.bib。
+% 在本目录依次运行 xelatex CUFEthesis.tex、biber CUFEthesis、两次 xelatex CUFEthesis.tex。
+\name{某同学}
+\stuid{20XXXXXX}
+\college{财政税务学院}
+\major{财政学}
+\advisor{某老师} % 仅填写姓名
+\thesisdate{2027年5月15日}
+% 题名在封面、正文和声明共用；用 \\ 可在封面及正文手动分行。
+\papertitle{住房租金专项附加扣除的减税效应\\——以初入职场的租房者为例}
+
+\begin{document}
+\makecover
+% 纸本装订时，在封面与中文摘要之间依次加入已填写的五张教务处原表：
+% 开题报告表、指导过程记录表、中期检查表、推荐答辩意见书、答辩记录表。
+
+\begin{abstract}
+本文以2024年在北京租房的两位职场新人为例，比较相同的住房租金扣除额如何影响全年个人所得税。两人都符合全年扣除18,000元的条件。扣除前的应纳税所得额为24,000元时，全年少缴540元。应纳税所得额为48,000元时，全年少缴1,380元。减税额取决于可供扣除的所得，以及这部分所得原来适用的税率。
+
+\textbf{关键词：} 个人所得税\qquad 住房租金\qquad 专项附加扣除\qquad 边际税率
+\end{abstract}
+
+% 英文摘要另起页，随后填写 3–5 个小写英文关键词。
+\makeenabstract{%
+Two early-career renters in Beijing can each claim a housing rent deduction of 18,000 yuan for 2024 yet save different amounts of income tax. Holding the rental period and other deductions constant, we compare annual tax liabilities across levels of taxable income. A renter with taxable income of 24,000 yuan before the rent deduction saves 540 yuan. A renter with 48,000 yuan saves 1,380 yuan. The difference depends on how much taxable income the deduction can offset and which marginal rates would have applied to it.
+}{individual income tax\quad housing rent\quad tax deductions\quad marginal tax rates}
+
+\tableofcontents
+\makepapertitle
+
+\section{引言}
+% 用 \section、\subsection、\subsubsection 分级，编号由模板生成。
+两位刚参加工作的毕业生在北京各租了一间房。两人的合同都覆盖2024年全年，在个人所得税申报表上填报的住房租金扣除额也一样。比较工资和到手收入时，他们关心的是另一个数：这项扣除究竟让自己少缴了多少税？
+
+% 引用前在 bib/thesis-references.bib 添加条目。\textcite 把作者写进句子，\parencite 用于句末。
+% 同处并引用 \parencite{key1,key2}。引文页码用 \parencite[42--45]{key}，
+% 多篇各有页码时用 \parencites[42]{key1}[18--20]{key2}。同作者同年份的 a、b 由 Biber 生成。
+\textcite{zhao2024}利用中国家庭追踪调查数据，研究专项附加扣除怎样改变不同家庭的税负。本文从一对租房者入手，固定工作城市、租期和其他扣除条件，只改变扣除前的应纳税所得额，比较同一笔扣除在不同税率档次中能节省多少税款。
+
+\subsection{文献与测算范围}
+理解扣除规则与实际申报之间的距离，需要考虑纳税人掌握的信息。\textcite{chetty2009}的实验发现，商品价格是否包含税额会影响消费者对税负的反应。本文考察的是已申报租金扣除的情景，申报率及其影响因素有待另行调查。
+
+税率变化还可能改变纳税人报告的收入。\textcite{gruber2000}通过跟踪纳税申报记录估计这一反应。\textcite[180--181]{saez2010}用税率转折点附近的收入分布研究纳税人行为，相关研究也讨论了用应税所得弹性评价税制时所需的假设\parencite{saez2012}。下文固定扣除前收入，计算在既定税率表下少缴的税款。
+
+\section{住房租金扣除如何影响应纳税额}
+
+\subsection{从租赁月份确定扣除额}
+假设两人均为居民个人，未婚，以北京为主要工作城市，在京无自有住房，分别以本人名义签订租约，全年均未享受住房贷款利息扣除。按直辖市每月1,500元的定额，租满12个月可扣除18,000元\parencite{rent2018}。两人的实际月租即使不同，只要上述条件相同，计算时就使用同一扣除额。
+% 需要补充说明时，在相应句子后用 \footnote{...}，让脚注随正文自动编号和分页。
+\footnote{租期按合同约定的起止月份计算，提前终止时按实际租期计算。若7月开始承租且至年底均符合条件，当年的扣除额为9,000元\parencite{months2022}。}
+
+\subsection{从应纳税所得额计算税额}
+计税的起点是全年综合所得。居民个人先减除每年60,000元的基本费用，以及符合条件的社会保险费、住房公积金等扣除\parencite{law2018}。记已经处理其他扣除、尚未扣除住房租金时的全年应纳税所得额为 \textit{x}，其取值以零为下限。记 \textit{T}(\textit{x}) 为对应的全年应纳税额。下文假设各情景均无其他税额减免。
+% 正文中的英文变量用 \textit{...}；行内数学表达式用 \( ... \)。需回引的独立公式紧接上文写入 equation，不另留空段，用 \label 命名。
+\begin{equation}
+  \Delta T(x) = T(x) - T\bigl(\max\{0, x-D\}\bigr), \qquad D = 18{,}000.
+  \label{eq:rent-saving}
+\end{equation}
+式~\eqref{eq:rent-saving} 两项均以元计。若 \textit{x} 小于扣除额 \textit{D}，租金扣除可将全年应纳税额降至零。年度汇算再将全年税额与平时已预缴的税额比较，以确定应补或应退多少\parencite{settlement2025}。据此，即使两人汇算时收到的退税款相同，也要分别比较各自扣除前后的全年税额，才能衡量租金扣除的作用。
+
+\section{不同收入情景下的测算结果}
+
+\subsection{情景设定与计算}
+在本文考察的0至72,000元范围内，全年应纳税所得额的前36,000元适用3\%税率，超过36,000元的部分适用10\%税率\parencite{rates2024}。表~\ref{tab:rent-scenarios} 将不同的应纳税所得额代入同一公式，逐行比较扣除前后的全年税额。
+
+以年工资108,000元为例。假设除每年60,000元基本费用外，个人缴纳的社会保险费和住房公积金共计24,000元，全年只有工资收入且无其他扣除。用工资减去这两笔金额，得到的24,000元就是第一位租房者的计算起点。沿用同一组扣除条件，把年工资改为132,000元，就得到第二位租房者的计算起点48,000元。
+
+% 一行数据用 & 分列、\\ 结束。增删行时同步更新表注和正文。
+% 表题置于表格上方，\label 紧跟 \sourcecaption。正文用表~\ref{...} 自动引用表号。
+\begin{sourcedisplay}{table}{资料来源：作者按\textcite{rent2018}规定的住房租金扣除额和\textcite{rates2024}公布的综合所得税率表测算。}
+  \centering
+  \sourcecaption{不同应纳税所得额下的全年减税额（单位：元）}
+  \label{tab:rent-scenarios}
+  {\centering\linespread{1}\zihao{5}
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
+      \hline
+      扣除前应纳税所得额 & 扣除前税额 & 扣除后税额 & 减税额 \\
+      \hline
+           0 &     0 &     0 &     0 \\
+      12,000 &   360 &     0 &   360 \\
+      24,000 &   720 &   180 &   540 \\
+      36,000 & 1,080 &   540 &   540 \\
+      48,000 & 2,280 &   900 & 1,380 \\
+      54,000 & 2,880 & 1,080 & 1,800 \\
+      72,000 & 4,680 & 2,880 & 1,800 \\
+      \hline
+    \end{tabular*}\par}
+  {\raggedright\zihao{5}\CUFEfixedleading 注：各行均为教学设定，金额按式~\eqref{eq:rent-saving} 测算。第一列表示扣除住房租金前的应纳税所得额，并非毕业生薪资统计。\par}
+\end{sourcedisplay}
+
+\subsection{两位租房者的税额比较}
+\subsubsection{扣除前后均在第一档}
+假设第一位租房者的 \textit{x} 为24,000元。扣除前全年应纳税额为720元，扣除后余下6,000元应税，全年缴税180元。两次都适用3\%税率，18,000元扣除恰好节省540元。若 \textit{x} 只有12,000元，原本的税额只有360元，这也是当年最多可以少缴的金额。
+
+\subsubsection{扣除后由第二档回到第一档}
+第二位租房者的 \textit{x} 为48,000元。扣除前，前36,000元应纳税1,080元，余下12,000元应纳税1,200元，合计2,280元。扣除后只剩30,000元应税，全年应纳税额为900元。两次相减得到1,380元，比第一位多节省840元。
+
+\section{相同扣除额为何产生不同结果}
+
+\subsection{税率分界处的变化}
+按式~\eqref{eq:rent-saving} 将 \textit{x} 从0增加至72,000元，得到图~\ref{fig:rent-saving} 的折线，图中两点对应前文的两位租房者。在18,000至36,000元之间，扣除的每一元原本都按3\%计税，减税额保持在540元。超过36,000元后，被扣除的所得中适用10\%税率的部分逐渐增多，折线开始上升。
+
+% 把自己的 PNG 图片放入 figures/thesis/，替换下方的文件名。width 控制图片在正文中的宽度。
+% 图题放在图片下方，\label 放在图题之后。正文用图~\ref{...} 自动引用图号。
+\begin{sourcedisplay}{figure}{资料来源：据\textcite{rent2018}和\textcite{rates2024}，按式（\ref{eq:rent-saving}）测算绘制。}
+  \centering
+  \includegraphics[width=0.88\linewidth]{figures/thesis/rent-tax-saving.png}
+  \sourcecaption{住房租金扣除前的应纳税所得额与全年减税额}
+  \label{fig:rent-saving}
+\end{sourcedisplay}
+
+在48,000元这一点，扣除额中有12,000元原本按10\%计税，另有6,000元按3\%计税。两部分分别节税1,200元和180元。与第一位租房者相比，多出的840元正好等于这12,000元按两档税率计算的差额。当 \textit{x} 达到54,000元时，18,000元扣除全部落在10\%的档次，减税额达到1,800元，并在图示的剩余区间内保持不变。
+
+\subsection{从个人减税额到群体平均数}
+假设两组租房者的平均应纳税所得额均为36,000元。第一组两人的所得恰好等于均值，第二组两人的所得分别为24,000元和48,000元。按表~\ref{tab:rent-scenarios} 逐人计算，第一组人均减税540元，第二组人均减税960元。相同的均值掩盖了收入在税率分界线两侧的分布差异。
+
+要估计一届毕业生的人均减税额，还需掌握每个人的应纳税所得额、工作城市及符合租金扣除条件的月份数。
+
+\section{结论}
+回到开头，两人同在北京租满一年，可扣除的金额相同。第一位租房者的扣除全部落在3\%档，第二位的扣除横跨两个税率档次。同一笔18,000元扣除，由此分别节省了540元和1,380元。
+
+% 文末自动列出正文引用过的条目，并在目录中生成“参考文献”。
+\printbibliography[heading=bibintoc]
+\makedeclaration % 原创性声明及版权使用授权书；签名和签字日期留待本人填写。
+
+\begin{acknowledgements}
+感谢在研究设计、资料核对和论文写作中给予指导与帮助的老师和同学。
+\end{acknowledgements}
+
+% 如无附录，删除以下标题及内容。多个附录按出现顺序自动编号。
+\thesisappendix{减税额计算示例}
+以扣除前应纳税所得额48,000元为例，前36,000元按3\%计税，其余12,000元按10\%计税，扣除前税额为2,280元。扣除18,000元后，余下30,000元全部按3\%计税，税额为900元。两者相减为1,380元，与表~\ref{tab:rent-scenarios} 对应行一致。
+
+\end{document}

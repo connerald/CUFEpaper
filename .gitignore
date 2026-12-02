@@ -45,6 +45,7 @@
 rubber.cache
 
 ## Build tool directories for auxiliary files
+/build/
 # latexrun
 latex.out/
 

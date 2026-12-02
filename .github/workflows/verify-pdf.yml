@@ -43,6 +43,7 @@ jobs:
           (Get-ChildItem "$destination/bin" -Directory).FullName >> $env:GITHUB_PATH
 
       - name: Install template dependencies
+        id: dependencies
         run: >-
           tlmgr --repository "${{ env.TEXLIVE_REPO }}" install
           latexmk xetex ctex xecjk fontspec geometry graphics titlesec zhnumber
@@ -50,23 +51,42 @@ jobs:
           xcolor biber biblatex biblatex-gb7714-2015 xstring
 
       - name: Compile the course paper
+        id: paper
         run: latexmk -xelatex -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build CUFEpaper.tex
 
+      - name: Compile the undergraduate thesis
+        id: thesis
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: latexmk -xelatex -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build CUFEthesis.tex
+
       - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() && steps.paper.outcome == 'success' }}
         with:
           name: paper-${{ runner.os }}
           path: build/CUFEpaper.pdf
           if-no-files-found: error
 
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() && steps.thesis.outcome == 'success' }}
+        with:
+          name: thesis-${{ runner.os }}
+          path: build/CUFEthesis.pdf
+          if-no-files-found: error
+
   compare:
-    name: Compare PDF layout against macOS
+    name: Compare ${{ matrix.template }} layout against macOS
     needs: build
+    if: ${{ !cancelled() }}
+    strategy:
+      fail-fast: false
+      matrix:
+        template: [paper, thesis]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
       - uses: actions/download-artifact@v8
         with:
-          pattern: paper-*
+          pattern: ${{ matrix.template }}-*
           path: artifacts
 
       - name: Install PDF comparison tools
@@ -77,12 +97,12 @@ jobs:
       - name: Compare every page at 144 DPI
         id: compare
         shell: bash
-        run: /usr/bin/python3 .github/scripts/compare_pdfs.py artifacts differences | tee -a "$GITHUB_STEP_SUMMARY"
+        run: /usr/bin/python3 .github/scripts/compare_pdfs.py artifacts differences --template "${{ matrix.template }}" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Upload annotated differences
         if: failure() && steps.compare.outcome == 'failure'
         uses: actions/upload-artifact@v7
         with:
-          name: layout-differences
-          path: differences/*.png
+          name: layout-differences-${{ matrix.template }}
+          path: differences/${{ matrix.template }}/*.png
           if-no-files-found: ignore

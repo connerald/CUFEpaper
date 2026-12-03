@@ -252,14 +252,14 @@
     \includegraphics[width=310.6bp]{figures/logo/school_logo.png}\par
     \vspace{11bp}%
     {\fontsize{36bp}{44bp}\selectfont\bfseries 本科生毕业论文（设计）\par}%
-    \vspace{69bp}%
-    \noindent\rule[-30bp]{0pt}{60bp}%
-    \begin{minipage}[c]{\linewidth}
-      \centering\heiti\fontsize{22bp}{30bp}\selectfont \@papertitle\par
-    \end{minipage}\par
-    \vspace{84bp}%
-    {\zihao{3}\setlength{\arrayrulewidth}{.7bp}\noindent
-      \begin{tabular}{@{}l@{}>{\centering\arraybackslash}p{168bp}@{}}
+    {\heiti\fontsize{22bp}{30bp}\selectfont
+      % 题名前空两行二号字，另留 21bp 衔接上方的大标题。
+      \vspace{\dimexpr 2\baselineskip+21bp\relax}%
+      \noindent\strut\@papertitle\strut\par}%
+    {\zihao{3}\setlength{\arrayrulewidth}{.7bp}%
+      % 题名末行后按填写栏行距空三行，另留 6bp 衔接三号字。
+      \vspace{\dimexpr 31.2bp*3+6bp\relax}%
+      \noindent\begin{tabular}[t]{@{}l@{}>{\centering\arraybackslash}p{168bp}@{}}
         \CUFE@coverrow{学生姓名}{\@name}\noalign{\vskip 12bp}
         \CUFE@coverrow{学\hfill 号}{\@stuid}\noalign{\vskip 12bp}
         \CUFE@coverrow{学\hfill 院}{\@college}\noalign{\vskip 12bp}

@@ -47,7 +47,7 @@ jobs:
         run: >-
           tlmgr --repository "${{ env.TEXLIVE_REPO }}" install
           latexmk xetex ctex xecjk fontspec geometry graphics titlesec zhnumber
-          fancyhdr amsmath amsfonts hyperref setspace bigfoot float tools makecell listings
+          fancyhdr amsmath amsfonts mathfont hyperref setspace bigfoot float tools makecell listings
           xcolor biber biblatex biblatex-gb7714-2015 xstring
 
       - name: Compile the course paper

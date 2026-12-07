@@ -128,6 +128,9 @@
     ItalicFont=timesi.ttf,
     BoldItalicFont=timesbi.ttf
 ]{times.ttf}
+\RequirePackage{mathfont}
+\AtBeginDocument{%
+  \mathfont[upper,lower,greekupper,greeklower,digits]{\rmdefault}}
 \newfontfamily\CUFE@songlatin[Path=fonts/, FontIndex=0, AutoFakeBold=3, AutoFakeSlant]{simsun.ttc}
 % ① 至 ⑩ 由当前中文字体排印。
 \xeCJKDeclareCharClass{CJK}{"2460 -> "2469}

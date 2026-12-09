@@ -119,4 +119,6 @@ xelatex %.tex | biber % | xelatex %.tex | xelatex %.tex
 
 7. biblatex-gb7714-2015（2025-03-03）。《符合 GB/T 7714-2015 标准的 biblatex 参考文献样式》。[样式手册全文](https://ctan.math.illinois.edu/macros/latex/contrib/biblatex-contrib/biblatex-gb7714-2015/biblatex-gb7714-2015.pdf)
 
+8. 中央财经大学（2019-05-11）。《中央财经大学视觉形象识别系统》。两套模板的封面校徽均裁自 A 基础系统 A-2-2《标志与中英文标准组合（横式）》页面下方的组合图，已去除外围尺寸标记。[学校发布页及素材包](https://www.cufe.edu.cn/info/1033/1072.htm) · [封面校徽 PNG](figures/logo/school_logo.png)
+
 此前归档的样例比较见[参考资料核对记录](docs/template-sources/README.md#全校版与知网示例的差异)，核对日期为 2026-11-24。

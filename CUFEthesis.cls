@@ -369,4 +369,5 @@
 \newcounter{thesisappendix}
 \newcommand*\thesisappendix[1]{%
   \stepcounter{thesisappendix}%
-  \CUFE@backheading{附录\chinese{thesisappendix}：#1}}
+  \CUFE@backheading{附录\chinese{thesisappendix}：#1}%
+  \protected@edef\@currentlabel{\chinese{thesisappendix}}}

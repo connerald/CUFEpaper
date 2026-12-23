@@ -44,6 +44,7 @@
 \RequirePackage[
   backend=biber,
   style=gb7714-2015ay,
+  sorting=none,
   gbalign=left,
   gbcitelabel=parensqj
 ]{biblatex} % 作者-年份制引文，编号制参考文献

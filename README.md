@@ -1,124 +1,155 @@
 # CUFEpaper
 
-**自用的中央财经大学（CUFE）LaTeX 论文模板。** 提供课程论文和本科毕业论文两套独立模板。
+[![最新版本](https://img.shields.io/github/v/release/connerald/CUFEpaper)](https://github.com/connerald/CUFEpaper/releases/latest)
+[![跨平台编译与版面对比](https://github.com/connerald/CUFEpaper/actions/workflows/verify-pdf.yml/badge.svg?branch=main)](https://github.com/connerald/CUFEpaper/actions/workflows/verify-pdf.yml)
+[![许可证](https://img.shields.io/github/license/connerald/CUFEpaper)](LICENSE)
 
-| 想写哪种论文 | 从哪里开始 |
-| --- | --- |
-| 课程论文、报告或案例分析 | 编辑 [CUFEpaper.tex](CUFEpaper.tex)，可先看[课程论文 PDF 示例](CUFEpaper.pdf)。 |
-| 本科毕业论文（全校通用版） | 编辑 [CUFEthesis.tex](CUFEthesis.tex)，可先看[毕业论文 PDF 示例](CUFEthesis.pdf)及[毕业论文排版要求](docs/本科毕业论文排版格式要求.md)。 |
+CUFEpaper 是由中央财经大学学生编写的非官方 LaTeX 论文模板，适用于课程论文和本科毕业论文。你可以在示例中填写个人信息，替换正文和参考文献。
 
-本模板代码遵循 LaTeX Project Public License (LPPL)，允许自由使用、分发和修改，但请保留本版权声明。字体文件适用各自的许可。
-本模板按“原样”提供，不附带任何明示或暗示的担保，包括但不限于适销性或特定用途适用性的担保。使用本模板所产生的任何后果，作者不承担任何责任。  
+两套模板均支持 Windows、macOS 和 Linux。每次推送后，GitHub Actions 在三个平台上编译两份示例，并以 macOS 生成的 PDF 为基准，按 144 DPI 逐页比对版面。
 
-## 课程论文使用方法
+## 模板预览
 
-1. 克隆本仓库。
-   ```sh
-   git clone https://github.com/Connerald/CUFEpaper.git
-   ```
-   也可在仓库首页选择 **Code → Download ZIP** 下载当前分支。按版本下载请看 [Releases](https://github.com/connerald/CUFEpaper/releases)；v0.3.1 及更早版本提供课程论文，毕业模板从包含该入口的版本开始提供。
+| 模板 | 源文件 | 效果预览 | 格式要求 |
+| --- | --- | --- | --- |
+| 课程论文、报告、案例分析 | [CUFEpaper.tex](CUFEpaper.tex) | [CUFEpaper.pdf](CUFEpaper.pdf) | [课程论文排版格式要求](docs/课程论文排版格式要求.md) |
+| 本科毕业论文（全校通用版） | [CUFEthesis.tex](CUFEthesis.tex) | [CUFEthesis.pdf](CUFEthesis.pdf) | [本科毕业论文排版格式要求](docs/本科毕业论文排版格式要求.md) |
 
-2. 编辑 `CUFEpaper.tex`，填写课程、姓名、学号等信息，填入文章内容。
+## 快速开始
 
-3. 按下方编译说明生成 PDF，并按任课教师的要求核对提交格式。
+### 下载模板
 
-## 本科毕业论文使用方法
+建议在 [Releases](https://github.com/connerald/CUFEpaper/releases/latest) 的 Assets 中下载 `Source code (zip)`，解压后保留原有目录结构。从 v0.4.0 起，发布包同时包含两套模板。
 
-1. 下载并解压完整仓库，在根目录打开 [CUFEthesis.tex](CUFEthesis.tex)。填写题名、姓名、学号、学院、专业、指导教师姓名和日期。
-2. 替换双语摘要、关键词和正文。文献放入 [毕业文献库](bib/thesis-references.bib)，配图放入 [毕业示例图目录](figures/thesis/)。参考文献、原创性声明与版权使用授权书、致谢依次排在正文后。有附录时填写附录标题和内容。
-3. 单面打印 A4 论文。线下装订时，在封面与中文摘要之间依次加入已填写的开题报告表、指导过程记录表、中期检查表、推荐答辩意见书、答辩记录表。
+本文对应当前分支，已发布版本的用法请看压缩包内的 README。想使用最新改动，可在仓库首页选择 Code → Download ZIP，或用 Git 克隆仓库。
 
-通用模板依据教务处全校附件 1。法学院、社会与心理学院心理学系、外国语学院另有专门格式，分别见材料包中的附件 2、3、4。[教务处材料下载页](https://jwc.cufe.edu.cn/info/1124/3608.htm)
+```sh
+git clone https://github.com/connerald/CUFEpaper.git
+```
 
-## 编译说明
+### 环境准备
 
-从仓库根目录运行所选入口的命令。保留 [fonts/](fonts/) 中的字体、[校徽](figures/logo/school_logo.png)和所选模板的文献库、配图。latexmk 会自动运行 XeLaTeX、Biber 并更新目录和交叉引用。
+建议完整安装 TeX Live，使用 XeLaTeX 排版、Biber 处理参考文献。编辑器可选用 TeXstudio。第一次使用时，可以先按[编译方法](#编译方法)生成示例 PDF，再开始改写。
+
+### 课程论文
+
+1. 打开 [CUFEpaper.tex](CUFEpaper.tex)，核对学期、课程名称、课程代码和任课教师，填写姓名、学号和班级。`\score{}` 和 `\grader{}` 留给阅卷教师。
+2. 在 `\papertitle{...}` 中填写题目，摘要页和正文首页会自动使用同一题目。替换中文摘要和关键词。课程不要求英文摘要时，删去整段 `\makeenabstract{...}{...}`，包括两个参数中的示例文字。
+3. 替换正文和图表，将配图放入 [figures/](figures/)，将参考文献写入 [bib/references.bib](bib/references.bib)。编译后按任课教师的要求检查文件名和提交格式。
+
+### 本科毕业论文
+
+1. 打开 [CUFEthesis.tex](CUFEthesis.tex)，填写姓名、学号、学院、专业和日期。`\advisor{...}` 只填指导教师姓名。`\papertitle{...}` 中的题名会用于封面、正文首页和原创性声明。
+2. 替换中英文摘要、关键词、正文和图表。配图放入 [figures/thesis/](figures/thesis/)，参考文献写入 [bib/thesis-references.bib](bib/thesis-references.bib)。
+3. 保留参考文献后的 `\makedeclaration`，在 `acknowledgements` 环境中填写致谢。声明和授权书的签名、签字日期留待本人填写。
+4. 有附录时，每个附录用一条 `\thesisappendix{调查问卷}` 开头，将括号内的文字换成附录标题。需要引用时，在标题命令后紧接 `\label{app:survey}`，在正文写 `附录\ref{app:survey}`。第一个附录会显示为“附录一”。没有附录时，删去示例附录的标题和内容。
+
+## 编译方法
+
+### 命令行（推荐）
+
+推荐在仓库根目录（两份 `.tex` 文件所在的文件夹）使用 `latexmk`。它会自动运行 XeLaTeX 和 Biber，更新目录、引文和交叉引用。在终端中按论文类型运行其中一条命令。
 
 ```sh
 latexmk -xelatex -outdir=build CUFEpaper.tex
 latexmk -xelatex -outdir=build CUFEthesis.tex
 ```
 
-两份结果分别位于 `build/CUFEpaper.pdf` 和 `build/CUFEthesis.pdf`。
+课程论文输出到 `build/CUFEpaper.pdf`，本科毕业论文输出到 `build/CUFEthesis.pdf`。
 
-如果你使用 **TeXstudio**，可以在“选项” → “配置 TeXstudio” → “构建” → “用户命令”中添加如下自定义编译链：
+### TeXstudio
 
-```bash
+打开对应的 `.tex` 文件，在“选项” → “配置 TeXstudio” → “构建” → “用户命令”中添加一条命令，命名为 `xelatex+biber`。
+
+```text
 xelatex %.tex | biber % | xelatex %.tex | xelatex %.tex
 ```
 
-然后在“构建”菜单里选择刚刚创建的命令即可完成完整编译流程。
+从“构建”菜单运行这条命令。按默认设置，生成的 PDF 与源文件在同一目录，会覆盖同名示例 PDF。
 
-### 详细步骤：
+## 模板功能
 
-1. 打开 TeXstudio，进入“选项” → “配置 TeXstudio” → “构建”。
+两套模板都能生成封面和目录，自动编号各级标题、图、表和公式。脚注用带圈数字，每页从 ① 重新编号。正文采用作者—年份制引文，文末参考文献用方括号连续编号。
 
-2. 在“用户命令”里添加一个新命令，命名如 `xelatex+biber`，内容为：
+| 项目 | 课程论文 | 本科毕业论文 |
+| --- | --- | --- |
+| 摘要 | 英文摘要可省略，保留时接排在中文关键词后 | 中英文摘要分别起页 |
+| 页码 | 摘要、目录、正文各从 1 开始 | 中文摘要、英文摘要、目录、正文各从 1 开始 |
+| 图表来源 | 在图题或表题处加脚注 | 在图题或表格下方左对齐 |
+| 表格行距 | 示例表格和表下注释均为固定 22 磅 | 示例表内为单倍行距，表下注释为固定 22 磅 |
+| 文献排序 | 按首次引用顺序，中外文混排 | 中文在前、英文在后，分别按作者姓名拼音和英文姓氏排序 |
+| 文献数量 | 金融学院要求至少 6 篇 | 全校版要求至少 10 篇 |
+| 文末编排 | 正文结束后空两行接排参考文献 | 参考文献另起页，后接声明与授权书、致谢和可选附录 |
 
-   ```
-   xelatex %.tex | biber % | xelatex %.tex | xelatex %.tex
-   ```
+## 适用范围与注意事项
 
-3. 回到主界面，从“构建”菜单选择刚添加的 `xelatex+biber` 命令进行编译。
+课程论文采用学校考核封面，正文参照金融学院的样例和写作格式。正文格式由开课单位规定，具体以任课教师的要求为准。模板默认不设题名页眉，金融学院《写作格式》要求从正文首页起设置。严格按该文件交稿时，请一并核对[页码和图表格式](docs/课程论文排版格式要求.md)。
 
-## 课程论文的适用范围
+本科毕业论文按教务处材料包的附件 1 编排。法学院、社会与心理学院心理学系、外国语学院另有专门格式，分别见[材料包](https://jwc.cufe.edu.cn/info/1124/3608.htm)中的附件 2、3、4。提交前请查看本届学校和学院的通知，确认提交格式。全校版要求用 Word 自带的公式编辑器或 MathType，模板用 LaTeX 排版公式，含公式的论文请先向学院确认能否接受。
 
-封面采用中央财经大学课程论文考核封面，正文参照金融学院的课程论文样例和写作格式。学校期末考核通知要求开课单位规定正文格式，允许参照毕业论文格式，具体以本门课程的布置为准。[教务处通知（创新发展学院转载）](https://sind.cufe.edu.cn/info/1029/1155.htm)
+纸质毕业论文用 A4 纸单面打印。模板不生成[五张过程表](docs/template-sources/README.md#毕业论文过程表)。装订时，在封面和中文摘要之间依次放入开题报告表、指导过程记录表、中期检查表、推荐答辩意见书和答辩记录表。
 
-金融学院 2024 年 5 月版出题模板要求第一页放封面，第二页首行写论文题目，随后写摘要，英文摘要和英文关键词可省略。示例在中文关键词后空一行接排英文摘要。只交中文摘要时，在 `CUFEpaper.tex` 中删去整段 `\makeenabstract{…}{…}` 即可。编译封面时请保留 `figures/logo/school_logo.png`。[金融学院课程论文材料（附件 1 至 4）](https://sf.cufe.edu.cn/info/1121/11752.htm)
+## 常见问题
 
-摘要、目录和正文各从第 1 页开始编号，参考文献接续正文页码。无论是否包含英文摘要，摘要、目录、正文和参考文献条目内均采用固定 22 磅行距。
+### 为什么参考文献没有显示？
 
-## 课程论文已支持功能
+确认修改的是对应模板的 `.bib` 文件，并在正文引用了条目。例如，示例中的 `\textcite{zhao2024}` 将作者写入句子，`\parencite{zhao2024}` 将作者和年份放在括号里。花括号内的名称要与文献库中的条目标识一致。修改后用 `latexmk` 或上面的 TeXstudio 命令完整编译。
 
-- 自动封面生成
-- 中文摘要与可选英文摘要
-- 目录自动生成，点线填充
-- 章节标题中文编号（如“一、”“（一）”）
-- 宋体中文正文
-- 章节标题、目录样式
-- 作者-年份制引文，编号制参考文献
-- 表格支持
+### 为什么目录页码没有更新，或引用显示为 `??`？
 
-## 课程论文待完善的功能
+先完整编译一次。如果仍有 `??`，检查 `\ref{...}` 与 `\label{...}` 中的名称是否相同，每个标签是否只定义了一次。图表的 `\label` 应紧跟在 `\sourcecaption` 后，公式的 `\label` 放在 `equation` 环境内。
 
-- 按金融学院附件 1、3、4 核对参考文献的引用先后顺序。
-- 图片注解、代码展示及数学公式的课程排版细节。
+### 如何替换配图和图表来源？
 
-## 跨平台验证与发行
+把图片放入对应的配图目录，更新 `\includegraphics` 中的路径。示例中 `sourcedisplay` 的第二个参数填写来源，`\sourcecaption{...}` 填写图题或表题。更换图表后同步修改这两处。
 
-每次 push 都会在 macOS、Windows、Linux 分别编译两套示例。每套 PDF 单独与 macOS 产物逐页比较，同时检查尺寸和脚注链接。毕业示例另检查封面六行填写栏的宽度和整组居中。发布含两套入口的版本时，源码包应含两份示例的全部依赖，并附上同一版本的两份 PDF 预览。
+### 编译时提示找不到文件怎么办？
+
+如果缺少字体、校徽或文献库，检查 [fonts/](fonts/)、[封面校徽](figures/logo/school_logo.png) 和 [bib/](bib/) 是否还在原来的位置。如果缺少 `.sty` 文件，用 TeX Live 管理器安装相应宏包。
 
 ## 参考资料
 
-1. 中央财经大学金融学院（2022-05-24）。《本科课程论文考核出题模板、报告格式等》。[学院发布页](https://sf.cufe.edu.cn/info/1121/11752.htm)
+[参考资料索引](docs/template-sources/README.md)列出学校和学院各份文件的用途。
 
-   - 附件 1《〈XXX〉课程期末论文考核出题模板》（202405）。[Word 原件](docs/template-sources/course-paper/附件1：《XXX》课程期末论文考核出题模板-202405.docx)
-   - 附件 2《中央财经大学课程论文、报告、案例分析考核封面》。[Word 原件](docs/template-sources/course-paper/附件2：中央财经大学课程论文、报告、案例分析考核封面.docx) · [仓库 PDF 预览](docs/template-sources/course-paper/附件2：中央财经大学课程论文、报告、案例分析考核封面.pdf)
-   - 附件 3《课程论文、报告模板（参照本科生毕业论文模板）》。[Word 原件](docs/template-sources/course-paper/附件3：课程论文、报告模板（参照本科生毕业论文模板）.doc) · [仓库 PDF 预览](docs/template-sources/course-paper/附件3：课程论文、报告模板（参照本科生毕业论文模板）.pdf)
-   - 附件 4《课程论文、报告写作格式（参照本科生毕业论文格式要求）》。[Word 原件](docs/template-sources/course-paper/附件4：课程论文、报告写作格式（参照本科生毕业论文格式要求）.doc)
+### 课程论文
 
-2. 中央财经大学教务处（2024-03-01）。《本科毕业论文材料（2025届及以后）》。本科毕业论文通用模板以该材料包中的全校版为准。[教务处发布页及完整材料包](https://jwc.cufe.edu.cn/info/1124/3608.htm)
+中央财经大学金融学院（2022-05-24）。《本科课程论文考核出题模板、报告格式等》。[学院发布页](https://sf.cufe.edu.cn/info/1121/11752.htm)
 
-   - [附件 1《本科生毕业论文（设计）格式要求（全校本科生）》](docs/template-sources/undergraduate-thesis/本科毕业论文材料（2025届及以后）/本科生毕业论文%28设计）格式要求/附件1：本科生毕业论文（设计）格式要求（全校本科生）.pdf)
-   - [本科生毕业论文（设计）封面](docs/template-sources/undergraduate-thesis/本科毕业论文材料（2025届及以后）/本科生毕业论文（设计）封面.docx)
-   - [本科生毕业论文（设计）开题报告表](docs/template-sources/undergraduate-thesis/本科毕业论文材料（2025届及以后）/本科生毕业论文（设计）开题报告表.doc)
-   - [本科生毕业论文（设计）指导过程记录表](docs/template-sources/undergraduate-thesis/本科毕业论文材料（2025届及以后）/本科生毕业论文（设计）指导过程记录表.doc)
-   - [本科生毕业论文（设计）中期检查表](docs/template-sources/undergraduate-thesis/本科毕业论文材料（2025届及以后）/本科生毕业论文（设计）中期检查表.doc)
-   - [本科生毕业论文（设计）推荐答辩意见书](docs/template-sources/undergraduate-thesis/本科毕业论文材料（2025届及以后）/本科生毕业论文（设计）推荐答辩意见书.doc)
-   - [本科生毕业论文（设计）答辩记录表](docs/template-sources/undergraduate-thesis/本科毕业论文材料（2025届及以后）/本科生毕业论文（设计）答辩记录表.doc)
-   - [本科生毕业论文（设计）原创性声明（含版权使用授权书）](docs/template-sources/undergraduate-thesis/本科毕业论文材料（2025届及以后）/本科生毕业论文（设计）原创性声明.docx)
+- 附件 1《〈XXX〉课程期末论文考核出题模板》（202405）。[Word 原件](docs/template-sources/course-paper/附件1：《XXX》课程期末论文考核出题模板-202405.docx)
+- 附件 2《中央财经大学课程论文、报告、案例分析考核封面》。[Word 原件](docs/template-sources/course-paper/附件2：中央财经大学课程论文、报告、案例分析考核封面.docx) · [PDF 预览](docs/template-sources/course-paper/附件2：中央财经大学课程论文、报告、案例分析考核封面.pdf)
+- 附件 3《课程论文、报告模板（参照本科生毕业论文模板）》。[Word 原件](docs/template-sources/course-paper/附件3：课程论文、报告模板（参照本科生毕业论文模板）.doc) · [PDF 预览](docs/template-sources/course-paper/附件3：课程论文、报告模板（参照本科生毕业论文模板）.pdf)
+- 附件 4《课程论文、报告写作格式（参照本科生毕业论文格式要求）》。[Word 原件](docs/template-sources/course-paper/附件4：课程论文、报告写作格式（参照本科生毕业论文格式要求）.doc)
 
-3. 中央财经大学教务处（2026-11-13）。《关于做好2027届本科生毕业论文（设计）工作的通知》（教字〔2026〕174 号）。第四条指定《中央财经大学本科生毕业论文（设计）撰写规范》（校发〔2024〕51 号），第五条列出装订顺序。[教务处通知](https://jwc.cufe.edu.cn/info/1101/8339.htm)
+中央财经大学教务处（2022-11-29）。《关于做好2022年秋季学期本科生期末课程考核工作的通知》。第六条说明课程论文的考核封面和正文格式要求。[创新发展学院转载](https://sind.cufe.edu.cn/info/1029/1155.htm)
 
-4. 中央财经大学教务处（2022-11-29）。《关于做好2022年秋季学期本科生期末课程考核工作的通知》。第六条说明课程论文的考核封面和正文格式要求。[创新发展学院转载](https://sind.cufe.edu.cn/info/1029/1155.htm)
+### 本科毕业论文
 
-5. 中国知网大学生毕业论文管理系统（学生端）。《中央财经大学通用本科生毕业论文（设计）模板》。作为历史样例存档。[本地 Word 示例](docs/template-sources/undergraduate-thesis/cnki/中央财经大学通用本科生毕业论文（设计）模板.docx)
+中央财经大学教务处（2024-03-01）。《本科毕业论文材料（2025届及以后）》。本科毕业论文通用模板以该材料包中的全校版为准。[教务处发布页及完整材料包](https://jwc.cufe.edu.cn/info/1124/3608.htm)
 
-6. CTeX 宏集（2022-07-14）。《CTeX 宏集手册》。[手册全文](https://texdoc.org/serve/ctex/0)
+- [附件 1《本科生毕业论文（设计）格式要求（全校本科生）》](docs/template-sources/undergraduate-thesis/本科毕业论文材料（2025届及以后）/本科生毕业论文%28设计）格式要求/附件1：本科生毕业论文（设计）格式要求（全校本科生）.pdf)
+- [本科生毕业论文（设计）封面](docs/template-sources/undergraduate-thesis/本科毕业论文材料（2025届及以后）/本科生毕业论文（设计）封面.docx)
+- [本科生毕业论文（设计）开题报告表](docs/template-sources/undergraduate-thesis/本科毕业论文材料（2025届及以后）/本科生毕业论文（设计）开题报告表.doc)
+- [本科生毕业论文（设计）指导过程记录表](docs/template-sources/undergraduate-thesis/本科毕业论文材料（2025届及以后）/本科生毕业论文（设计）指导过程记录表.doc)
+- [本科生毕业论文（设计）中期检查表](docs/template-sources/undergraduate-thesis/本科毕业论文材料（2025届及以后）/本科生毕业论文（设计）中期检查表.doc)
+- [本科生毕业论文（设计）推荐答辩意见书](docs/template-sources/undergraduate-thesis/本科毕业论文材料（2025届及以后）/本科生毕业论文（设计）推荐答辩意见书.doc)
+- [本科生毕业论文（设计）答辩记录表](docs/template-sources/undergraduate-thesis/本科毕业论文材料（2025届及以后）/本科生毕业论文（设计）答辩记录表.doc)
+- [本科生毕业论文（设计）原创性声明（含版权使用授权书）](docs/template-sources/undergraduate-thesis/本科毕业论文材料（2025届及以后）/本科生毕业论文（设计）原创性声明.docx)
 
-7. biblatex-gb7714-2015（2025-03-03）。《符合 GB/T 7714-2015 标准的 biblatex 参考文献样式》。[样式手册全文](https://ctan.math.illinois.edu/macros/latex/contrib/biblatex-contrib/biblatex-gb7714-2015/biblatex-gb7714-2015.pdf)
+中央财经大学教务处（2026-11-13）。《关于做好2027届本科生毕业论文（设计）工作的通知》（教字〔2026〕174 号）。第四条指定《中央财经大学本科生毕业论文（设计）撰写规范》（校发〔2024〕51 号），第五条列出装订顺序。[教务处通知](https://jwc.cufe.edu.cn/info/1101/8339.htm)
 
-8. 中央财经大学（2019-05-11）。《中央财经大学视觉形象识别系统》。两套模板的封面校徽均裁自 A 基础系统 A-2-2《标志与中英文标准组合（横式）》页面下方的组合图，已去除外围尺寸标记。[学校发布页及素材包](https://www.cufe.edu.cn/info/1033/1072.htm) · [封面校徽 PNG](figures/logo/school_logo.png)
+中国知网大学生毕业论文管理系统（学生端）。《中央财经大学通用本科生毕业论文（设计）模板》。仅供参考。[本地 Word 示例](docs/template-sources/undergraduate-thesis/cnki/中央财经大学通用本科生毕业论文（设计）模板.docx)
 
-此前归档的样例比较见[参考资料核对记录](docs/template-sources/README.md#全校版与知网示例的差异)，核对日期为 2026-11-24。
+### 学校视觉识别系统
+
+中央财经大学（2019-05-11）。《中央财经大学视觉形象识别系统》。两套模板的封面校徽均裁自 A 基础系统 A-2-2《标志与中英文标准组合（横式）》页面下方的组合图，已去除外围尺寸标记。[学校发布页及素材包](https://www.cufe.edu.cn/info/1033/1072.htm) · [封面校徽 PNG](figures/logo/school_logo.png)
+
+### LaTeX 技术资料
+
+- [《CTeX 宏集手册》](https://texdoc.org/serve/ctex/0)
+- [《符合 GB/T 7714-2015 标准的 biblatex 参考文献样式》](https://ctan.math.illinois.edu/macros/latex/contrib/biblatex-contrib/biblatex-gb7714-2015/biblatex-gb7714-2015.pdf)（biblatex-gb7714-2015）
+
+## 许可证
+
+本模板代码遵循 [LaTeX Project Public License (LPPL) 1.3c](LICENSE)，允许自由使用、分发和修改，但请保留本版权声明。字体文件适用各自的许可。
+
+本模板按“原样”提供，不附带任何明示或暗示的担保，包括但不限于适销性或特定用途适用性的担保。使用本模板所产生的任何后果，作者不承担任何责任。

@@ -157,6 +157,14 @@
 \long\def\@makecaption#1#2{%
   \par{\centering\songti\zihao{5}\CUFEfixedleading
        #1\hspace{2em}#2\par}}
+% longtable 另排表题，默认在表号后加冒号。沿用普通表题的间距，
+% 保留长表的栏宽设置和 \caption* 的无编号行为。
+\AddToHook{package/longtable/after}{%
+  \renewcommand*\LT@makecaption[3]{%
+    \LT@mcol\LT@cols c{\hbox to\z@{\hss
+      \parbox[t]\LTcapwidth{\centering\songti\zihao{5}\CUFEfixedleading
+        #1{#2\hspace{2em}}#3\par}%
+      \hss}}}}
 \newenvironment{sourcedisplay}[2]{%
   \par\addvspace{\intextsep}\noindent
   \begin{minipage}{\linewidth}%

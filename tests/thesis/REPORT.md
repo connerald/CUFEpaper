@@ -56,7 +56,19 @@
 
 本次使用 Linux、TeX Live 2026、XeLaTeX、Biber 2.21 与 Python 3.12。按[复现命令](README.md#运行)连续编译，再用独立空目录处理定稿。改稿定稿与全新编译的 33 页在 144 DPI 下像素一致。原版与修改版对照中，只有长表所在的第 32、33 页变化。根目录毕业论文示例 12 页和课程论文示例 7 页均与各自的原始预览逐页一致，未替换预览文件。
 
-检查以完整编译收敛后的状态为准。首次排版时的待解析引用和临时过宽提示在 Biber 与后续排版完成后消失。最终日志未发现缺字、未定义引用或溢出行。原示例已有的 biblatex 宏重定义、plainpages 和 mathfont 引擎提示仍保留。逐页检查了 PDF，并放大复核回归表、数学公式和续表。没有实际纸质试印，也没有在本次云环境中运行 macOS 或 Windows。工作流经 actionlint 校验，远程运行结果需以 GitHub Actions 为准。
+检查以完整编译收敛后的状态为准。首次排版时的待解析引用和临时过宽提示在 Biber 与后续排版完成后消失。最终日志未发现缺字、未定义引用或溢出行。原示例已有的 biblatex 宏重定义、plainpages 和 mathfont 引擎提示仍保留。逐页检查了 PDF，并放大复核回归表、数学公式和续表。尚未进行纸质试印。
+
+### GitHub Actions 跨平台复核
+
+合入 `main` 后，[第 27 次运行](https://github.com/connerald/CUFEpaper/actions/runs/52259297658)在提交 [`3066506`](https://github.com/connerald/CUFEpaper/commit/30665067d86e542ce4a2115a5ab690606b2c4b7f) 上完成，三项构建和两项版面对比全部通过。
+
+| 检查对象 | 范围与结果 |
+| --- | --- |
+| [课程论文示例](https://github.com/connerald/CUFEpaper/actions/runs/52259297658/job/161612722803) | Windows、macOS、Ubuntu 均编译成功。以 macOS 为基准，7 页均通过 144 DPI 逐页对比。 |
+| [本科毕业论文示例](https://github.com/connerald/CUFEpaper/actions/runs/52259297658/job/161612722659) | 同样的三个平台均编译成功，12 页均通过 144 DPI 逐页对比。 |
+| [毕业论文七阶段改稿](https://github.com/connerald/CUFEpaper/actions/runs/52259297658/job/161608960771) | 在 Ubuntu 上完成全部阶段，33 页定稿的增量与全新编译结果在 144 DPI 下逐页一致。 |
+
+### 文献和提交要求
 
 **书目核对**　使用 [nberwp 1.2.0](https://github.com/cran/nberwp) 核对 23 条工作论文的编号、题名、年份和作者集合，其中 1 条用于测试删除。另用 [sandwich 的文献记录](https://github.com/cran/sandwich/tree/master/man)核对 7 篇期刊文献的出处，使用教务处附件 1 第 8 页核对 4 条中文书目。3 条国务院政策资料在文献库中列出公开网址和网页日期。本次云环境访问 Crossref 返回 403，未逐条在线解析 DOI 或检查政策网页的当前可用性。排版测试不构成对文献全文或学术结论的审查。
 

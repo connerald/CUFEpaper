@@ -19,7 +19,7 @@ CUFEpaper 是由中央财经大学学生编写的非官方 LaTeX 论文模板，
 
 ### 下载模板
 
-建议在 [Releases](https://github.com/connerald/CUFEpaper/releases/latest) 的 Assets 中下载 `Source code (zip)`，解压后保留原有目录结构。从 v0.4.0 起，发布包同时包含两套模板。
+在 [Releases](https://github.com/connerald/CUFEpaper/releases/latest) 的 Assets 中下载 **Source code (zip)**，完整解压并保留原有目录结构。两个单独的 PDF 附件用于预览。写课程论文打开根目录的 `CUFEpaper.tex`，写本科毕业论文打开 `CUFEthesis.tex`。日常写作无需运行 `tests/` 里的改稿测试，也无需安装 Python。
 
 本文对应当前分支，已发布版本的用法请看压缩包内的 README。想使用最新改动，可在仓库首页选择 Code → Download ZIP，或用 Git 克隆仓库。
 
@@ -99,7 +99,7 @@ xelatex %.tex | biber % | xelatex %.tex | xelatex %.tex
 
 ### 为什么目录页码没有更新，或引用显示为 `??`？
 
-先完整编译一次。如果仍有 `??`，检查 `\ref{...}` 与 `\label{...}` 中的名称是否相同，每个标签是否只定义了一次。图表的 `\label` 应紧跟在 `\sourcecaption` 后，公式的 `\label` 放在 `equation` 环境内。
+先完整编译一次。如果仍有 `??`，检查 `\ref{...}` 与 `\label{...}` 中的名称是否相同，每个标签是否只定义了一次。在 `sourcedisplay` 中，`\label` 紧跟 `\sourcecaption`。在毕业论文的 `longtable` 中，`\label` 紧跟首个 `\caption`，续表不再定义标签。公式的 `\label` 放在 `equation` 环境内。
 
 ### 如何替换配图和图表来源？
 

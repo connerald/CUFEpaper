@@ -1,0 +1,101 @@
+\section{样本特征与回归结果}
+\subsection{分布形态与无申请记录的企业}
+表~\ref{tab:summary} 报告主要变量的分布。申请量均值为2.288件，中位数只有1件，最大值为36件。只列均值会使读者低估少数高申请量企业的影响。按企业年度计，2,880条记录中有731条没有发明申请。若把这些记录视作缺失，统计对象就会变成至少提出一次申请的企业年度，连同它们录得零申请的年份也会从比较中消失。
+\begin{sourcedisplay}{table}{\simsource}
+\centering
+\sourcecaption{主要变量的描述性统计}\label{tab:summary}
+{\zihao{5}\linespread{1}\selectfont
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\hline
+变量 & 均值 & 标准差 & 最小值 & 中位数 & 最大值\\ \hline
+\input{build/thesis-data/summary} \\
+\hline
+\end{tabular*}\par}
+{\raggedright\zihao{5}\CUFEfixedleading 注：各行均为2,880条观测，标准差采用样本标准差。表中数据保留三位小数，回归使用未舍入的观测值。\par}
+\end{sourcedisplay}
+图~\ref{fig:hist} 把数字化披露和对数申请量并排绘制。左侧的指标受报告长度影响，取值较为连续。右侧的分布有明显间隔，原因在于申请量只能取整数。取对数可以压缩横轴，却无法填补原来不存在的观测值。这个差异有助于判断一张直方图中相邻柱子之间的空隙来自数据结构还是遗漏记录。\footnote{两个面板使用相同的分箱宽度，纵轴分别标出频数，不能仅凭柱子的相对高度比较两项指标的集中程度。}
+\begin{sourcedisplay}{figure}{\simsource}
+\centering
+\includegraphics[width=.485\linewidth]{histDigital.pdf}\hfill
+\includegraphics[width=.485\linewidth]{histY.pdf}\par
+\makebox[.48\linewidth]{（a）数字化披露}\hfill\makebox[.48\linewidth]{（b）创新产出}
+\sourcecaption{企业年度披露强度与创新产出的频数分布}\label{fig:hist}
+\end{sourcedisplay}
+
+\subsection{年度趋势与共同变化}
+把各年企业的数字化指标分别取平均，得到图~\ref{fig:time}。两组均值都随时间上升。2011年整体均值为1.067，2022年达到2.000。两个端点之间的差额既包含文本命中过程的趋势，也包含每一年抽到的随机波动。如果所有企业都按相同比例增加披露，单靠这种上升无法判定谁的创新活动更活跃。
+\begin{sourcedisplay}{figure}{\simsource}
+\centering\plotdata{time}
+\sourcecaption{不同数据交换依赖程度企业的数字化披露趋势}\label{fig:time}
+\end{sourcedisplay}
+为了核对图中趋势的经济含义，将每年的研发强度和申请量也按同一口径汇总。%
+\ifnum\revision>3
+附录\ref{app:annual}的表~\ref{tab:annual} 给出了全部年度记录。%
+\else
+\input{tests/thesis/chapters/annual}
+\fi
+2017年有47家企业没有申请记录，2018年增加到60家。同期平均申请量却从2.258件提高到2.362件。一个看似矛盾的组合来自申请量在企业间的重新分配。总量可以由少数活跃企业推动，而参与申请的企业数量同时减少。
+
+\ifnum\revision>2 \input{tests/thesis/chapters/participation}\fi
+
+\subsection{相关系数与比较对象}
+数字化指标与创新产出的相关系数为0.409。表~\ref{tab:corr} 中，规模与这两个变量的相关系数也都超过0.4。可以设想，把一家规模很小的企业换成拥有多个厂区的大企业，报告涉及的项目和具备申请条件的工艺都可能增加。这个比较同时改变了两个解释因素。要了解在经营规模相近时披露与产出的关系，还需进一步控制规模。
+\begin{sourcedisplay}{table}{\simsource}
+\centering
+\sourcecaption{数字化指标、企业特征与研发强度的相关系数矩阵}\label{tab:corr}
+{\zihao{5}\linespread{1}\selectfont
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\hline
+变量 & \textit{Y} & \textit{Digital} & \textit{Size} & \textit{Lev} & \textit{ROA} & \textit{RD}\\ \hline
+\input{build/thesis-data/corr} \\
+\hline
+\end{tabular*}\par}
+{\raggedright\zihao{5}\CUFEfixedleading 注：只列原始观测的下三角相关系数。对角线上的数值为变量与自身的相关系数。\par}
+\end{sourcedisplay}
+研发强度和数字化披露的相关系数为0.483。把研发强度视为普通控制变量，会先行扣除希望研究的部分共同变化。因此基础方程只控制资产规模、杠杆率和盈利能力，后文再在同一组观测上单独加入研发强度。\footnote{相关矩阵的每一对变量使用相同的观测集合。实际数据若按变量两两删除缺失值，组合之间的差异可能来自样本变化。}
+
+\subsection{由简单回归到控制企业差异的估计}
+\subsubsection{混合样本中的关联}
+表~\ref{tab:main} 的第一列把企业和年份全部合并，只保留数字化指标和截距，得到0.514的斜率。第二列加入三个财务变量以后，斜率下降到0.273。两列观测数相同，变化来自比较条件的改变。按样本标准差衡量，披露强度增加一个标准差对应的拟合差值，从约0.290下降到约0.154。%
+\ifnum\revision>2
+第三列保留企业固定效应，允许不同企业有不同的长期水平。最后三列再控制共同年份效应，并逐步加入规模和其余财务变量。%
+\fi
+\begin{sourcedisplay}{table}{\simsource}
+\centering
+\sourcecaption{数字化披露强度与发明专利申请量的基准回归}\label{tab:main}
+{\zihao{5}\linespread{1}\selectfont
+\ifnum\revision>2
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\hline
+ & \multicolumn{2}{c}{混合回归} & \multicolumn{1}{c}{企业内} & \multicolumn{3}{c}{双向固定效应}\\
+\cline{2-3}\cline{5-7}
+变量 & (1) & (2) & (3) & (4) & (5) & (6)\\ \hline
+\input{build/thesis-data/baseline} \\
+\hline
+\end{tabular*}
+\else
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\hline
+变量 & (1) & (2)\\ \hline
+\input{build/thesis-data/basic} \\
+\hline
+\end{tabular*}
+\fi\par}
+{\modelnote}
+\end{sourcedisplay}
+
+\ifnum\revision>2
+\subsubsection{企业内部的比较}
+从第三列到第六列，数字化系数下降约0.044。考虑到年份变量会吸收共同上升趋势，这个方向符合预期。第四列和第六列的差距却很小，说明在消除两个维度的均值之后，三个财务变量没有再改变多少数字化指标的斜率。这个结论只涉及条件相关程度，单个财务变量仍可能与申请活动密切相关。
+
+根据表~\ref{tab:main} 最后一列，给定财务状况与固定效应，数字化指标提高0.1，对应的对数产出拟合值约提高0.0236。用式~\eqref{eq:output} 反推件数时，必须先确定原来的申请水平。即使两个企业的拟合对数变化相同，换算成件数也可能相差很大。\footnote{对数的条件均值经过指数变换，通常不等于原变量的条件均值。这里仅解释线性拟合值的差，不作申请件数的直接预测。}
+
+\subsection{去除固定差异后的图形核对}
+图~\ref{fig:bins} 使用式~\eqref{eq:within} 处理数字化指标和创新产出。按前者从低到高排列，将样本等分为二十组，每组144条记录，再计算各组的两项均值。横轴为零表示披露水平接近企业惯常水平与年份共同变化的合计。纵轴为负只说明当期申请活动低于相应参照值，原始申请量仍然非负。
+\begin{sourcedisplay}{figure}{\simsource}
+\centering\plotdata{bins}
+\sourcecaption{扣除企业长期差异与共同年份变化后的分组均值}\label{fig:bins}
+{\raggedright\zihao{5}\CUFEfixedleading 注：每个点代表一组企业年度的均值，水平虚线表示创新产出的组内偏差为零。\par}
+\end{sourcedisplay}
+这张图对应第四列的变量处理方式。若直接把图中二十个点连起来估计斜率，组内观测的分散程度会被舍去，斜率未必与原回归完全一致。图形的用途是观察不同区间的走势，检验正向关系是否只靠一个极端分组支撑。系数与标准误仍然使用全部企业年度记录计算。
+\fi

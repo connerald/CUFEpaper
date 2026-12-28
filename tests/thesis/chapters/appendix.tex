@@ -1,0 +1,33 @@
+\thesisappendix{年度汇总和零申请记录}\label{app:annual}
+正文讨论了平均件数与参与企业数量可能朝不同方向变化的原因。表~\ref{tab:annual} 中保留两个指标的原始合计数。图~\ref{fig:zero} 将零申请企业数除以240，纵轴按百分数标注。
+\input{tests/thesis/chapters/annual}
+\begin{sourcedisplay}{figure}{\simsource}
+\centering\plotdata{zero}
+\sourcecaption{各年未提交发明专利申请的模拟企业占比}\label{fig:zero}
+\end{sourcedisplay}
+
+\thesisappendix{初始规模分组与三年期申请活动明细}\label{app:detail}
+按2011年资产规模从小到大排列，每20家企业组成一组，之后保持组别不变。设第 \(g\) 组的企业集合为 \(I_g\)，三年期起始年为 \(a\)。表~\ref{tab:detail} 最后一列采用式~\eqref{eq:detail} 的算术平均数。
+\begin{equation}
+ \overline P_{ga}=\frac{1}{3|I_g|}\sum_{i\in I_g}\sum_{t=a}^{a+2}P_{it}
+ \label{eq:detail}
+\end{equation}
+% longtable 自带跨页和续表表头，不要再包进整块排版的 sourcedisplay。
+{\zihao{5}\linespread{1}\selectfont
+\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}
+\begin{longtable}{@{\extracolsep{\fill}}rlrrrr@{}}
+\caption{不同初始规模企业在各观察期的平均表现}\label{tab:detail}\\
+\hline
+组别 & 观察期 & 记录数 & 披露均值 & 研发强度均值 & 申请均值\\ \hline
+\endfirsthead
+\multicolumn{6}{c}{续表\thetable\qquad 不同初始规模企业在各观察期的平均表现}\\
+\hline
+组别 & 观察期 & 记录数 & 披露均值 & 研发强度均值 & 申请均值\\ \hline
+\endhead
+\hline
+\endfoot
+\input{build/thesis-data/detail} \\
+\end{longtable}}
+{\raggedright\zihao{5}\CUFEfixedleading 注：每行包含20家企业连续三年的观测。组别越大，初始资产规模越大。\par\simsource\par}
+
+例如第十二组在最后三年平均每年每家企业有8.433件申请。复核时应当先将该组60条原始记录的件数相加，再除以60。用表中已经舍入的均值反推总量，可能会得到非整数。

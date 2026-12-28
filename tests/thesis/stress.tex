@@ -1,0 +1,72 @@
+% 排版测试，非真实研究。生成数据和编译命令见本目录 README。
+\documentclass[UTF-8]{CUFEthesis}
+\usepackage{longtable}
+\addbibresource{tests/thesis/references.bib}
+\graphicspath{{build/thesis-data/}}
+\providecommand{\revision}{6} % 0 建框架，1 初稿，2 一审，3 二审，4 答辩，5 删改，6 定稿
+\name{模拟样本（测试）}
+\stuid{20270001}
+\college{信息学院（数字经济研究方向）}
+\major{信息管理与信息系统（金融信息管理方向）}
+\advisor{某老师}
+\thesisdate{2027年5月15日}
+\ifnum\revision<2
+  \papertitle{企业数字化与专利申请}
+\else
+  \papertitle{数字化转型对企业创新绩效的影响研究\\——基于中国A股上市公司的经验证据}
+\fi
+
+% 仅测试稿使用的排版简写。回归表的表体由 Python 生成，列名在正文中填写。
+\newcommand{\simsource}{数据来源：作者使用固定随机种子生成的模拟面板。}
+\newcommand{\modelnote}{\par\raggedright\zihao{5}\CUFEfixedleading
+  注：括号内为按企业聚类的标准误。*、**、***分别表示在10\%、5\%、1\%水平上显著。各列的拟合优度基于剔除该列固定效应后的数据。\par}
+\newcommand{\plotdata}[1]{\includegraphics[width=.85\linewidth]{#1.pdf}}
+\begin{document}
+\makecover
+\begin{abstract}
+\ifnum\revision>0
+企业在年报中更多地谈到数字技术，能否据此判断其创新活动有所增加？本文按中国A股上市公司年度报告和专利申请的记录方式，构造240家模拟企业在2011年至2022年的平衡面板。所有企业、文本计数和专利申请均由程序生成，仅供论文排版和统计方法演示。本文按每万字的数字技术词频衡量披露强度，用发明专利申请量加一后的对数衡量创新产出，比较企业间差异与同一家企业随时间发生的变化。控制规模、负债率和盈利能力后，数字化指标与创新产出正相关。%
+\ifnum\revision>2
+进一步控制企业与年份固定效应后，估计系数为0.236。将因变量换成下一年的创新产出，估计系数变为负值，置信区间包含零。依赖跨部门数据交换程度较高的模拟企业呈现更强的同期关联。将研发强度纳入方程后，数字化指标的系数有所下降。这些结果展示了比较对象、时间窗口和指标口径对解释的影响，不能作为现实上市公司的因果证据。%
+\fi
+\else
+本页预留给研究问题、样本说明、主要发现和解释边界。
+\fi
+
+\textbf{关键词：} 数字化转型\qquad 企业创新\qquad 专利申请\qquad 面板数据
+\end{abstract}
+\makeenabstract{%
+\ifnum\revision>2
+Does more frequent discussion of digital technology in an annual report coincide with a change in inventive activity? We construct a balanced panel of 240 synthetic firms observed from 2011 to 2022. The observation unit follows the reporting cycle of Chinese A-share companies. All counts, firm characteristics and outcomes are simulated for typesetting and statistical illustration. No record describes an actual listed firm. We retain all 731 observations with zero filings to distinguish participation from the number of applications per applicant.
+
+We measure disclosure intensity by the logarithm of one plus the frequency of digital terms per ten thousand characters. The outcome is the logarithm of one plus the number of invention patent applications. We first compare firms pooled across years. We then remove firm and year effects and adjust for size, leverage and profitability. Standard errors allow dependence within firms. The estimated contemporaneous coefficient falls from 0.514 in the simple pooled regression to 0.236 in the full specification. The association survives a change in the treatment of extreme observations. In contrast, matching current disclosures to applications in the following year yields an estimate close to zero with a confidence interval spanning zero.
+
+Firms designed to depend more heavily on data exchange across units show a steeper contemporaneous slope. Conditioning on research intensity attenuates the coefficient. These patterns reflect the simulation design and illustrate why the timing of measurement matters for interpretation. A filing may document an improvement that was already underway when the annual report was written. Neither the timing comparison nor the change in slope identifies a causal effect for real companies.%
+\else
+This exercise uses simulated firm data to study how disclosure and patent filings move together. All results are for typesetting tests only.%
+\fi
+}{digital transformation\quad innovation\quad patent applications\quad panel data}
+\tableofcontents
+\makepapertitle
+\ifnum\revision=0
+  \section{引言}
+  拟比较同一家企业披露强度与申请量的变化。
+  \section{研究设计}
+  按年度整理模拟数据，再核对图表和引文。
+  \section{结论}
+  说明数据的适用范围。
+\else
+  \input{tests/thesis/chapters/intro}
+  \ifnum\revision>1 \input{tests/thesis/chapters/literature}\fi
+  \input{tests/thesis/chapters/design}
+  \input{tests/thesis/chapters/results}
+  \ifnum\revision>2 \input{tests/thesis/chapters/extensions}\fi
+  \input{tests/thesis/chapters/conclusion}
+  \printbibliography[heading=bibintoc]
+\fi
+\makedeclaration
+\begin{acknowledgements}
+感谢参与排版检查的读者。本稿用于模拟修改和核对打印结果，所列人员均为占位名称，声明与授权书仅作版面展示，不供签署。
+\end{acknowledgements}
+\ifnum\revision>3 \input{tests/thesis/chapters/appendix}\fi
+\end{document}
